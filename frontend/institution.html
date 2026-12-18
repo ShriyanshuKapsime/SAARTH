@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffe1a8" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/assets/images/saarth-icon.jpg" type="image/jpeg" />
+  <title>Institute Portal | SAARTH</title>
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/portals.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+  <div class="portal-layout">
+    <aside id="portal-sidebar" class="portal-sidebar">
+      <a href="/" class="wordmark">
+        <span class="wordmark-mark" aria-hidden="true"></span>
+        <span>SAARTH</span>
+      </a>
+      <nav aria-label="Institute Portal Navigation">
+        <ul class="portal-nav">
+          <li><button type="button" data-section="overview" aria-current="page">Overview &amp; Reports</button></li>
+          <li><button type="button" data-section="classes">Classes &amp; Subjects</button></li>
+          <li><button type="button" data-section="teachers">Teachers</button></li>
+          <li><button type="button" data-section="students">Students</button></li>
+          <li><button type="button" data-section="parents-resources">Parents &amp; Resources</button></li>
+          <li><button type="button" data-section="settings">Profile &amp; Settings</button></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="portal-main">
+      <header class="portal-topbar">
+        <div class="portal-user-chip">
+          <button id="portal-sidebar-toggle" class="nav-toggle portal-sidebar-toggle" type="button" aria-expanded="false" aria-controls="portal-sidebar">Menu</button>
+          <div id="portal-avatar" class="avatar-circle" aria-hidden="true">I</div>
+          <div>
+            <strong id="portal-user-name">Loading...</strong>
+            <div id="portal-user-role" class="form-hint">Institute</div>
+          </div>
+        </div>
+        <div class="portal-topbar-actions">
+          <select id="role-switcher" class="form-select hidden" aria-label="Switch active role"></select>
+        </div>
+      </header>
+
+      <main class="portal-content stack-md">
+        <div id="inst-alert" class="alert hidden" role="alert"></div>
+
+        <!-- Overview & Reports -->
+        <section id="section-overview" class="portal-section stack-md">
+          <div class="portal-section-head">
+            <h1 id="inst-heading">Institute Portal</h1>
+            <p id="inst-code-banner">Loading institution details...</p>
+          </div>
+
+          <div id="inst-metric-strip" class="metric-strip"></div>
+
+          <div class="portal-block stack-sm">
+            <h3>Class-Wise Enrolments</h3>
+            <div id="inst-report-classes" class="portal-list"></div>
+          </div>
+        </section>
+
+        <!-- Classes & Subjects -->
+        <section id="section-classes" class="portal-section hidden stack-md">
+          <div class="portal-section-head">
+            <h2>Classes &amp; Subjects</h2>
+            <p>Create classes, manage academic years, and share class join codes.</p>
+          </div>
+
+          <div class="portal-grid">
+            <form id="create-class-form" class="card stack-sm">
+              <h3>Create Class</h3>
+              <div class="form-field">
+                <label class="form-label" for="cls-name">Class / Grade</label>
+                <input id="cls-name" class="form-input" name="className" type="text" placeholder="e.g., Class 9" required />
+              </div>
+              <div class="auth-row-2">
+                <div class="form-field">
+                  <label class="form-label" for="cls-section">Section</label>
+                  <input id="cls-section" class="form-input" name="section" type="text" placeholder="A" />
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="cls-year">Academic Year</label>
+                  <input id="cls-year" class="form-input" name="academicYear" type="text" value="2026-27" required />
+                </div>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="cls-subjects">Subjects (comma separated)</label>
+                <input id="cls-subjects" class="form-input" name="subjects" type="text" placeholder="Mathematics, Science" />
+              </div>
+              <button type="submit" class="btn btn--primary btn--sm">Create Class</button>
+            </form>
+
+            <div class="portal-block stack-sm">
+              <h3>Active &amp; Archived Classes</h3>
+              <div id="inst-classes-list" class="portal-list"></div>
+            </div>
+          </div>
+
+          <div class="portal-block stack-sm">
+            <h3>Academic Years</h3>
+            <div id="inst-years-list" class="portal-list"></div>
+            <form id="add-year-form" class="inline-form" style="margin-top:0.75rem;">
+              <div class="form-field">
+                <label class="form-label" for="new-year-label">Add Academic Year</label>
+                <input id="new-year-label" class="form-input" name="label" type="text" placeholder="2027-28" required />
+              </div>
+              <button type="submit" class="btn btn--secondary btn--sm">Add Year</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- Teacher Management -->
+        <section id="section-teachers" class="portal-section hidden stack-md">
+          <div class="portal-section-head">
+            <h2>Teacher Management</h2>
+            <p>Approve or deactivate teachers and assign them to classes and subjects.</p>
+          </div>
+
+          <div class="portal-grid">
+            <div class="portal-block stack-sm">
+              <h3>Teachers</h3>
+              <div id="inst-teachers-list" class="portal-list"></div>
+            </div>
+
+            <form id="assign-teacher-form" class="card stack-sm">
+              <h3>Assign Teacher to Class</h3>
+              <div class="form-field">
+                <label class="form-label" for="assign-class-id">Class</label>
+                <select id="assign-class-id" class="form-select" name="classId" required></select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="assign-teacher-id">Teacher Email or Mobile</label>
+                <input id="assign-teacher-id" class="form-input" name="teacherIdentifier" type="text" required />
+              </div>
+              <div class="auth-row-2">
+                <div class="form-field">
+                  <label class="form-label" for="assign-subject">Subject</label>
+                  <input id="assign-subject" class="form-input" name="subject" type="text" required />
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="assign-role">Role</label>
+                  <select id="assign-role" class="form-select" name="assignmentRole">
+                    <option value="subject_teacher">Subject Teacher</option>
+                    <option value="class_teacher">Class Teacher</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn btn--primary btn--sm">Assign Teacher</button>
+            </form>
+          </div>
+
+          <div class="portal-block stack-sm">
+            <h3>Class Assignments</h3>
+            <div id="inst-assignments-list" class="portal-list"></div>
+          </div>
+        </section>
+
+        <!-- Student Management -->
+        <section id="section-students" class="portal-section hidden stack-md">
+          <div class="portal-section-head">
+            <h2>Student Management</h2>
+            <p>Manage institutional memberships, class enrolments, and class transfers.</p>
+          </div>
+
+          <div class="portal-grid">
+            <div class="portal-block stack-sm">
+              <h3>Student Memberships</h3>
+              <div id="inst-students-list" class="portal-list"></div>
+            </div>
+
+            <div class="portal-block stack-sm">
+              <h3>Class Enrolments</h3>
+              <div id="inst-enrolments-list" class="portal-list"></div>
+            </div>
+          </div>
+
+          <div class="portal-block stack-sm">
+            <h3>Transfer Student Between Classes</h3>
+            <form id="transfer-student-form" class="inline-form">
+              <div class="form-field">
+                <label class="form-label" for="transfer-student-select">Active Student</label>
+                <select id="transfer-student-select" class="form-select" name="studentId" required></select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="transfer-from-class">From Class</label>
+                <select id="transfer-from-class" class="form-select" name="fromClassId"></select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="transfer-to-class">To Class</label>
+                <select id="transfer-to-class" class="form-select" name="toClassId" required></select>
+              </div>
+              <button type="submit" class="btn btn--secondary btn--sm">Transfer</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- Parents & Learning Resources -->
+        <section id="section-parents-resources" class="portal-section hidden stack-md">
+          <div class="portal-section-head">
+            <h2>Parents &amp; Learning Resources</h2>
+            <p>Verify guardian links and monitor resources published by teachers.</p>
+          </div>
+
+          <div class="portal-grid">
+            <div class="portal-block stack-sm">
+              <h3>Guardian Verification</h3>
+              <div id="inst-guardians-list" class="portal-list"></div>
+            </div>
+
+            <div class="portal-block stack-sm">
+              <h3>Published Class Resources</h3>
+              <div id="inst-resources-list" class="portal-list"></div>
+            </div>
+          </div>
+
+          <div id="inst-pdf-pipeline" class="portal-block"></div>
+        </section>
+
+        <!-- Profile & Settings -->
+        <section id="section-settings" class="portal-section hidden stack-md">
+          <div class="portal-section-head">
+            <h2>Profile &amp; Settings</h2>
+            <p>Update institution details and manage your account session.</p>
+          </div>
+          <div id="settings-alert" class="alert hidden" role="alert"></div>
+
+          <div class="settings-embedded-grid">
+            <form id="inst-profile-form" class="settings-col">
+              <h3>Institution Profile</h3>
+              <div class="form-field">
+                <label class="form-label" for="prof-inst-name">Institution Name</label>
+                <input id="prof-inst-name" class="form-input" name="name" type="text" required />
+              </div>
+              <div class="auth-row-2">
+                <div class="form-field">
+                  <label class="form-label" for="prof-inst-type">Type</label>
+                  <select id="prof-inst-type" class="form-select" name="institutionType">
+                    <option value="school">School</option>
+                    <option value="college">College</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="prof-inst-status">Status</label>
+                  <select id="prof-inst-status" class="form-select" name="status">
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="prof-inst-addr">Address</label>
+                <input id="prof-inst-addr" class="form-input" name="address" type="text" />
+              </div>
+              <div class="auth-row-2">
+                <div class="form-field">
+                  <label class="form-label" for="prof-inst-city">City</label>
+                  <input id="prof-inst-city" class="form-input" name="city" type="text" />
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="prof-inst-state">State</label>
+                  <input id="prof-inst-state" class="form-input" name="state" type="text" />
+                </div>
+              </div>
+              <div class="auth-row-2">
+                <div class="form-field">
+                  <label class="form-label" for="prof-inst-email">Contact Email</label>
+                  <input id="prof-inst-email" class="form-input" name="contactEmail" type="email" />
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="prof-inst-phone">Contact Phone</label>
+                  <input id="prof-inst-phone" class="form-input" name="contactPhone" type="text" />
+                </div>
+              </div>
+              <div class="settings-actions-row">
+                <button type="submit" class="btn btn--primary btn--sm">Save Institution Profile</button>
+              </div>
+            </form>
+
+            <form id="profile-update-form" class="settings-col">
+              <h3>Manager Account &amp; Security</h3>
+              <div class="form-field">
+                <label class="form-label" for="prof-name">Manager Full Name</label>
+                <input id="prof-name" class="form-input" name="fullName" type="text" required />
+              </div>
+              <div class="settings-actions-row">
+                <button type="submit" class="btn btn--primary btn--sm">Save Name</button>
+              </div>
+              <div class="settings-security-foot">
+                <span class="form-hint">Active across linked browsers</span>
+                <button type="button" id="btn-revoke-all" class="btn btn--secondary btn--sm">Sign Out of All Devices</button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="/js/pages/institution.js"></script>
+</body>
+</html>

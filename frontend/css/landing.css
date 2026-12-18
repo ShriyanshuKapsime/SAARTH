@@ -1,0 +1,641 @@
+/* SAARTH Landing Page — Garamond, #ffe1a8 Base, Sharp 0px Geometry, Zero Side-Border Colors, Skiper9 + Skiper19 + Skiper31 + Canvas2D Vignette Bloom */
+
+body.modal-open {
+  overflow: hidden;
+}
+
+/* Fixed Minimal Scroll-Activated Navbar (Appears after scrolling past Hero) */
+.saarth-scroll-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background-color: #ffe1a8;
+  border-bottom: 1.5px solid #472d30;
+  transform: translateY(-105%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+}
+
+.saarth-scroll-nav--visible {
+  transform: translateY(0%);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.saarth-scroll-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 60px;
+  gap: 1rem;
+}
+
+.saarth-scroll-brand {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #472d30;
+  text-decoration: none;
+}
+
+.saarth-scroll-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.journey-canvas {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  background-color: transparent;
+  color: #472d30;
+}
+
+.journey-path-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: visible;
+}
+
+.journey-path-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Single flowing organic trace (Skiper19 style — sits above section backgrounds, under text) */
+.journey-path-stroke {
+  fill: none;
+  stroke: #e26d5c;
+  stroke-width: 12;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.45;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0.92;
+  vector-effect: non-scaling-stroke;
+}
+
+/* IMPORTANT: No z-index on .landing-section-content so section backgrounds paint at layer 0 while .journey-path-layer stays at z-index 1 and .container sits at z-index 2 */
+.landing-section-content {
+  position: relative;
+}
+
+.landing-section-content > .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+  background-color: transparent;
+}
+
+.hero-lang-bar-host {
+  position: absolute;
+  top: 1.15rem;
+  right: clamp(1rem, 3vw, 2.25rem);
+  z-index: 25;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding-top: 4rem;
+  }
+  .hero-lang-bar-host {
+    top: 0.85rem;
+    right: 1rem;
+  }
+}
+
+.hero-layout {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: center;
+}
+
+.hero-inner {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.35rem;
+}
+
+.hero-brand-stage {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.hero-wordmark-svg {
+  width: min(620px, 100%);
+  height: auto;
+  overflow: visible;
+}
+
+.hero-wordmark-letter {
+  fill: #472d30;
+  stroke: #723d46;
+  stroke-width: 1.4;
+  stroke-dasharray: 340;
+  stroke-dashoffset: 340;
+  fill-opacity: 0;
+  transition:
+    stroke-dashoffset 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    fill-opacity 650ms ease 420ms;
+}
+
+body.saarth-revealed .hero-wordmark-letter {
+  stroke-dashoffset: 0;
+  fill-opacity: 1;
+}
+
+.hero-wordmark-underline {
+  fill: none;
+  stroke: #e26d5c;
+  stroke-width: 7;
+  stroke-linecap: butt;
+  stroke-dasharray: 640;
+  stroke-dashoffset: 640;
+  transition: stroke-dashoffset 1000ms cubic-bezier(0.22, 1, 0.36, 1) 280ms;
+}
+
+body.saarth-revealed .hero-wordmark-underline {
+  stroke-dashoffset: 0;
+}
+
+.hero-full-title {
+  margin: 0;
+  font-size: clamp(1.12rem, 2vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #723d46;
+  max-width: 660px;
+}
+
+.hero-lead {
+  font-size: clamp(1rem, 1.35vw, 1.15rem);
+  color: #472d30;
+  max-width: 580px;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.35rem;
+}
+
+.btn--hero-login {
+  background-color: #e26d5c;
+  color: #472d30;
+  border: 2px solid #472d30;
+  padding: 0.85rem 2.15rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  border-radius: 0px;
+  cursor: pointer;
+}
+
+.btn--hero-login:hover {
+  background-color: #472d30;
+  color: #ffe1a8;
+}
+
+.btn--hero-signup {
+  background-color: #723d46;
+  color: #ffe1a8;
+  border: 2px solid #472d30;
+  padding: 0.85rem 2.15rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  border-radius: 0px;
+  cursor: pointer;
+}
+
+.btn--hero-signup:hover {
+  background-color: #c9cba3;
+  color: #472d30;
+}
+
+.hero-scroll-note {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #723d46;
+  font-weight: 700;
+}
+
+/* Hero Right: Canvas2D Vignette Bloom ("Man Toward Light") */
+.hero-art-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.hero-art-frame {
+  border: 2px solid #472d30;
+  background-color: #0b0d0b;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: 10px 10px 0px #723d46;
+}
+
+.hero-ascii-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1016 / 574;
+}
+
+.hero-art-caption {
+  background-color: #c9cba3;
+  color: #472d30;
+  border-top: 2px solid #472d30;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.98rem;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0.05em;
+  text-align: right;
+}
+
+/* Smooth Editorial Workflow with Skiper31 Text & Icon Float-and-Settle */
+.workflow-band {
+  padding-block: clamp(4rem, 7.5vw, 6rem);
+  border-top: 1px solid rgba(71, 45, 48, 0.25);
+  background-color: transparent;
+}
+
+.workflow-heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 2.75rem;
+  perspective: 600px;
+}
+
+.workflow-heading-row h2 {
+  font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+  color: #472d30;
+  margin: 0;
+}
+
+.s31-char {
+  display: inline-block;
+  will-change: transform, opacity;
+  transform-style: preserve-3d;
+}
+
+.s31-char--space {
+  width: 0.34em;
+}
+
+.workflow-sublabel {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #723d46;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.workflow-stream {
+  display: flex;
+  flex-direction: column;
+}
+
+.workflow-item {
+  display: grid;
+  grid-template-columns: 76px minmax(240px, 0.8fr) 1.2fr;
+  gap: 1.5rem;
+  padding-block: 1.8rem;
+  border-top: 1px solid rgba(71, 45, 48, 0.28);
+  align-items: center;
+}
+
+.workflow-item:last-child {
+  border-bottom: 1px solid rgba(71, 45, 48, 0.28);
+}
+
+.workflow-num {
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #e26d5c;
+  font-variant-numeric: tabular-nums;
+  will-change: transform;
+}
+
+.workflow-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.workflow-icon-badge {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #472d30;
+  background-color: rgba(255, 225, 168, 0.6);
+  color: #723d46;
+  will-change: transform;
+}
+
+.workflow-title {
+  font-size: 1.28rem;
+  font-weight: 700;
+  color: #472d30;
+  margin: 0;
+  will-change: transform;
+}
+
+.workflow-desc {
+  margin: 0;
+  color: #472d30;
+  font-size: 1.02rem;
+  line-height: 1.62;
+  will-change: transform, opacity;
+}
+
+/* Four Connected Portals — Translucent Blocks over Background + SVG Portal Emblems (#c9cba3) */
+.portals-band {
+  background-color: rgba(201, 203, 163, 0.86);
+  border-top: 1px solid #472d30;
+  border-bottom: 1px solid #472d30;
+  padding-block: clamp(3.5rem, 7vw, 5.5rem);
+}
+
+.portals-band h2 {
+  color: #472d30;
+  margin-bottom: 2rem;
+  font-size: clamp(1.85rem, 3vw, 2.45rem);
+}
+
+.portals-stream {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.portal-col {
+  position: relative;
+  overflow: hidden;
+  padding: 1.45rem 1.3rem 1.65rem;
+  background-color: rgba(255, 225, 168, 0.34);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(71, 45, 48, 0.38);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-height: 185px;
+}
+
+.portal-col-bg-art {
+  position: absolute;
+  right: -10px;
+  bottom: -10px;
+  width: 112px;
+  height: 112px;
+  opacity: 0.14;
+  color: #472d30;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.portal-col h3,
+.portal-col p {
+  position: relative;
+  z-index: 1;
+}
+
+.portal-col h3 {
+  margin: 0;
+  font-size: 1.24rem;
+  color: #472d30;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid rgba(114, 61, 70, 0.35);
+}
+
+.portal-col p {
+  margin: 0;
+  font-size: 0.96rem;
+  color: #472d30;
+  line-height: 1.55;
+}
+
+/* Multilingual Band — Deep Plum (#723d46) with #ffe1a8 Ink */
+.language-band {
+  background-color: #723d46;
+  color: #ffe1a8;
+  padding-block: clamp(3.5rem, 7vw, 5.5rem);
+}
+
+.language-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.language-band h2 {
+  color: #ffe1a8;
+  margin-bottom: 1rem;
+}
+
+.language-band p {
+  color: #ffe1a8;
+  opacity: 0.92;
+}
+
+.prompt-flow {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.prompt-line {
+  padding-block: 1rem;
+  border-bottom: 1px solid rgba(255, 225, 168, 0.28);
+  font-size: 1.05rem;
+  color: #ffe1a8;
+}
+
+.prompt-line:first-child {
+  border-top: 1px solid rgba(255, 225, 168, 0.28);
+}
+
+.prompt-native {
+  display: block;
+  font-size: 0.92rem;
+  color: #c9cba3;
+  margin-top: 0.25rem;
+}
+
+/* Small Minimal Footer (#472d30) */
+.saarth-mini-footer {
+  background-color: #472d30;
+  color: #ffe1a8;
+  padding-block: 1.2rem;
+  border-top: 1px solid #723d46;
+}
+
+.saarth-mini-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.95rem;
+}
+
+.saarth-mini-brand {
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #ffe1a8;
+}
+
+.saarth-mini-quote {
+  color: #c9cba3;
+  font-weight: 500;
+  font-style: italic;
+}
+
+/* Interactive Login & Sign Up Modal — Sharp Corners */
+.saarth-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  background-color: rgba(71, 45, 48, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.saarth-modal-backdrop.hidden {
+  display: none;
+}
+
+.saarth-modal-dialog {
+  width: min(620px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background-color: #ffe1a8;
+  border: 2px solid #472d30;
+  border-radius: 0px;
+  padding: 1.5rem 1.75rem;
+  color: #472d30;
+  box-shadow: 10px 10px 0px #472d30;
+}
+
+.saarth-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid #472d30;
+}
+
+.saarth-modal-tabs {
+  display: inline-flex;
+  border: 1px solid #472d30;
+}
+
+.saarth-modal-tab {
+  padding: 0.5rem 1.15rem;
+  border: none;
+  background-color: #fff3da;
+  color: #472d30;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.saarth-modal-tab[aria-selected="true"] {
+  background-color: #e26d5c;
+  color: #472d30;
+  font-weight: 700;
+}
+
+.saarth-modal-close {
+  background-color: #723d46;
+  color: #ffe1a8;
+  border: 1px solid #472d30;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.saarth-modal-close:hover {
+  background-color: #472d30;
+}
+
+/* Text reveal (visible by default if JS fails) */
+.reveal-target {
+  transition: opacity 380ms ease, transform 380ms ease;
+}
+
+.js-ready .reveal-target {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.js-ready .reveal-target.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 960px) {
+  .hero-layout {
+    grid-template-columns: 1fr;
+  }
+  .workflow-item {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+  .portals-stream {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .language-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .portals-stream {
+    grid-template-columns: 1fr;
+  }
+  .saarth-modal-dialog {
+    padding: 1.15rem;
+    box-shadow: 6px 6px 0px #472d30;
+  }
+}

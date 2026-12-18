@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" width="920" height="440" role="img" aria-label="Rutherford Gold Foil Experiment Detailed Schematic">
+  <rect width="920" height="440" fill="#fffdf8" rx="14" />
+  <rect x="16" y="16" width="888" height="408" fill="#ffffff" stroke="#e6dbc9" stroke-width="2" rx="12" />
+  <rect x="16" y="16" width="888" height="54" fill="#f7e8d6" rx="12" />
+  <rect x="16" y="54" width="888" height="16" fill="#f7e8d6" />
+  <text x="460" y="47" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="19.5" font-weight="700" fill="#2c1d12">Rutherford Alpha-Particle Scattering Experiment (1911) — Observations &amp; Deductions</text>
+
+  <!-- Left: Source & Apparatus -->
+  <rect x="38" y="176" width="122" height="84" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="2.5" />
+  <text x="99" y="208" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Alpha Source</text>
+  <text x="99" y="226" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">(Fast He2+ ions)</text>
+  <text x="99" y="244" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#64748b">Lead Shield</text>
+
+  <!-- Detector arc -->
+  <path d="M 380 106 A 145 145 0 1 1 380 330" fill="none" stroke="#1e293b" stroke-width="6" />
+  <path d="M 380 106 A 145 145 0 1 1 380 330" fill="none" stroke="#60a5fa" stroke-width="2.5" />
+  <text x="580" y="106" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1e40af">ZnS Fluorescent Detector Screen</text>
+
+  <!-- Gold Foil Strip -->
+  <line x1="410" y1="112" x2="410" y2="326" stroke="#eab308" stroke-width="9" />
+  <text x="410" y="98" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#a16207">Thin Gold Foil (~1000 atoms thick)</text>
+
+  <!-- Nuclei inside foil -->
+  <circle cx="410" cy="160" r="8" fill="#f59e0b" stroke="#9a3412" stroke-width="1.8" />
+  <circle cx="410" cy="218" r="12" fill="#fedb72" stroke="#991b1b" stroke-width="2.2" />
+  <text x="410" y="222" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#7f1d1d">+</text>
+  <circle cx="410" cy="276" r="8" fill="#f59e0b" stroke="#9a3412" stroke-width="1.8" />
+
+  <!-- Beam 1: Straight through (Most) -->
+  <path d="M 164 188 L 542 188" stroke="#15803d" stroke-width="2.5" />
+  <polygon points="548,188 536,182 536,194" fill="#15803d" />
+  <path d="M 164 252 L 542 252" stroke="#15803d" stroke-width="2.5" />
+  <polygon points="548,252 536,246 536,258" fill="#15803d" />
+
+  <!-- Beam 2: Deflected -->
+  <path d="M 164 202 L 392 202 L 520 140" fill="none" stroke="#d97706" stroke-width="2.5" />
+  <polygon points="526,137 514,137 519,147" fill="#d97706" />
+
+  <!-- Beam 3: Rebound 180 deg -->
+  <path d="M 164 218 L 394 218 L 285 244" fill="none" stroke="#b91c1c" stroke-width="2.8" />
+  <polygon points="278,246 290,249 287,238" fill="#b91c1c" />
+  <text x="276" y="264" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#991b1b">~1 in 12,000 rebounds (&gt;90°)</text>
+
+  <!-- Right Deduction Cards -->
+  <rect x="615" y="122" width="268" height="84" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" />
+  <text x="628" y="144" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#166534">1. Most Alpha Rays Pass Straight</text>
+  <text x="628" y="164" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#14532d">Observation: ~99.9% went undeflected.</text>
+  <text x="628" y="182" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#166534">Conclusion: Atom is mostly empty space.</text>
+
+  <rect x="615" y="218" width="268" height="84" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5" />
+  <text x="628" y="240" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#92400e">2. Few Deflect at Small Angles</text>
+  <text x="628" y="260" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#78350f">Observation: Scattered near foil centers.</text>
+  <text x="628" y="278" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#92400e">Conclusion: Core carries (+) charge.</text>
+
+  <rect x="615" y="314" width="268" height="88" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5" />
+  <text x="628" y="336" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#991b1b">3. Very Few Bounce Straight Back</text>
+  <text x="628" y="356" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#7f1d1d">Observation: ~1 in 12,000 rebounded 180°.</text>
+  <text x="628" y="374" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#991b1b">Conclusion: All mass sits in tiny nucleus</text>
+  <text x="628" y="390" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#991b1b">(Nuclear radius ~10^-5 of atomic radius).</text>
+</svg>

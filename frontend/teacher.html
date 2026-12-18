@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffe1a8" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/assets/images/saarth-icon.jpg" type="image/jpeg" />
+  <title>Teacher Portal | SAARTH</title>
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/portals.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+  <div class="portal-layout">
+    <aside id="portal-sidebar" class="portal-sidebar">
+      <a href="/" class="wordmark">
+        <span class="wordmark-mark" aria-hidden="true"></span>
+        <span>SAARTH</span>
+      </a>
+
+      <nav aria-label="Teacher Portal Navigation">
+        <ul class="portal-nav">
+          <li><button type="button" data-section="classes" aria-current="page">Assigned Classes</button></li>
+          <li><button type="button" data-section="students">Students</button></li>
+          <li><button type="button" data-section="resources">Learning Resources</button></li>
+          <li><button type="button" data-section="activities">Activities &amp; Progress</button></li>
+          <li><button type="button" data-section="settings">Settings</button></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="portal-main">
+      <header class="portal-topbar">
+        <div class="portal-user-chip">
+          <button id="portal-sidebar-toggle" class="nav-toggle portal-sidebar-toggle" type="button" aria-expanded="false" aria-controls="portal-sidebar">Menu</button>
+          <div id="portal-avatar" class="avatar-circle" aria-hidden="true">T</div>
+          <div>
+            <strong id="portal-user-name">Loading...</strong>
+            <div id="portal-user-role" class="form-hint">Teacher</div>
+          </div>
+        </div>
+
+        <div class="portal-topbar-actions">
+          <select id="role-switcher" class="form-select hidden" aria-label="Switch active role"></select>
+        </div>
+      </header>
+
+      <main class="portal-content stack-md">
+        <div id="teacher-action-alert" class="alert hidden" role="alert"></div>
+
+        <!-- Assigned Classes -->
+        <section id="section-classes" class="portal-section stack-md">
+          <div class="portal-section-head">
+            <h1 id="teacher-welcome-heading">Teacher Portal</h1>
+            <p id="teacher-profile-summary">Loading educator details...</p>
+          </div>
+
+          <div class="portal-block stack-sm">
+            <h3>My Classes</h3>
+            <div id="teacher-classes-list" class="portal-list">
+              <p class="form-hint">No classes joined yet.</p>
+            </div>
+          </div>
+
+          <div class="portal-block stack-sm">
+            <h3>Join Class or Institution</h3>
+            <div class="portal-grid">
+              <form id="teacher-join-class-form" class="inline-form">
+                <div class="form-field">
+                  <label class="form-label" for="tch-join-class-code">Class Code</label>
+                  <input id="tch-join-class-code" class="form-input" name="classCode" type="text" placeholder="CLS-XXXXXXXX" required />
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="tch-join-class-sub">Subject</label>
+                  <input id="tch-join-class-sub" class="form-input" name="subject" type="text" placeholder="Mathematics" />
+                </div>
+                <button type="submit" class="btn btn--primary btn--sm">Join Class</button>
+              </form>
+
+              <form id="teacher-join-inst-form" class="inline-form">
+                <div class="form-field">
+                  <label class="form-label" for="tch-join-code">Institution ID</label>
+                  <input id="tch-join-code" class="form-input" name="institutionCode" type="text" placeholder="INST-XXXXXXXX" required />
+                </div>
+                <button type="submit" class="btn btn--secondary btn--sm">Join Institution</button>
+              </form>
+            </div>
+            <div id="teacher-memberships" class="portal-list"></div>
+          </div>
+        </section>
+
+        <!-- Students in Assigned Classes -->
+        <section id="section-students" class="portal-section hidden stack-md">
+          <div class="portal-section-head">
+            <h2>Students &amp; Stage 1 Learning Profiles</h2>
+            <p>Active learners enrolled in your assigned classes. Open a profile to inspect 12 CNV indicators and verify observations.</p>
+          </div>
+          <div id="teacher-students-list" class="portal-list">
+            <p class="form-hint">No students enrolled in your assigned classes yet.</p>
+          </div>
+          <div id="teacher-student-profile-viewer" class="stack-md hidden"></div>
+        </section>
+
+        <!-- Learning Resources -->
+        <section id="section-resources" class="portal-section hidden stack-md">
+          <div class="portal-section-head">
+            <h2>Learning Resources</h2>
+            <p>Upload and publish study materials directly to your assigned classes.</p>
+          </div>
+
+          <div class="portal-grid">
+            <form id="teacher-publish-resource-form" class="card stack-sm" enctype="multipart/form-data">
+              <h3>Upload / Publish Resource</h3>
+              <div class="form-field">
+                <label class="form-label" for="tch-res-class">Target Class</label>
+                <select id="tch-res-class" class="form-select" name="classId" required></select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="tch-res-title">Resource Title</label>
+                <input id="tch-res-title" class="form-input" name="title" type="text" required />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="tch-res-subject">Subject</label>
+                <input id="tch-res-subject" class="form-input" name="subject" type="text" required />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="tch-res-content">Content / Study Guide</label>
+                <textarea id="tch-res-content" class="form-input" name="contentText" rows="3"></textarea>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="tch-res-file">Attachment (Optional PDF, Image, or Text)</label>
+                <input id="tch-res-file" class="form-input" name="attachment" type="file" accept=".pdf,image/jpeg,image/png,image/webp,.txt" />
+              </div>
+              <button type="submit" class="btn btn--primary btn--sm">Publish Resource</button>
+            </form>
+
+            <div class="portal-block stack-sm">
+              <h3>Published Resources</h3>
+              <div id="teacher-resources-list" class="portal-list">
+                <p class="form-hint">No resources published yet.</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="teacher-pdf-pipeline" class="portal-block"></div>
+        </section>
+
+        <!-- Activities & Progress -->
+        <section id="section-activities" class="portal-section hidden stack-md">
+          <div class="portal-section-head">
+            <h2>Stage 1 Assessment Readiness &amp; Progress</h2>
+            <p>Live Stage 1 completion and educator review status across your assigned classes.</p>
+          </div>
+          <div id="teacher-activities-list" class="portal-list">
+            <p class="form-hint">Assessment activity for your assigned students will appear here.</p>
+          </div>
+
+          <div class="portal-block stack-sm">
+            <h3>Digital Lab Configuration &amp; Student Completion</h3>
+            <form id="teacher-assign-lab-form" class="inline-form" style="flex-wrap:wrap;">
+              <select id="tch-lab-class" class="form-select" name="classId" required style="max-width:220px;"></select>
+              <select id="tch-lab-exp" class="form-select" name="experimentId" required style="max-width:280px;"></select>
+              <input id="tch-lab-note" class="form-input" name="instructions" type="text" placeholder="Optional syllabus note..." style="max-width:220px;" />
+              <button type="submit" class="btn btn--primary btn--sm">Assign Experiment</button>
+            </form>
+            <div id="teacher-lab-progress-list" class="portal-list">
+              <p class="form-hint">Loading Digital Lab assignments and student progress...</p>
+            </div>
+          </div>
+
+          <div class="portal-block stack-sm">
+            <h3>Skill Lab Student Progress (Coding &amp; Finance Studios)</h3>
+            <div id="teacher-skill-progress-list" class="portal-list">
+              <p class="form-hint">Loading Skill Lab student progress...</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Settings -->
+        <section id="section-settings" class="portal-section hidden stack-md">
+          <div class="portal-section-head">
+            <h2>Profile &amp; Settings</h2>
+            <p>Manage your educator profile and session security.</p>
+          </div>
+          <div id="settings-alert" class="alert hidden" role="alert"></div>
+
+          <div class="settings-embedded-grid">
+            <form id="profile-update-form" class="settings-col">
+              <h3>Account Preferences</h3>
+              <div class="form-field">
+                <label class="form-label" for="prof-name">Full Name</label>
+                <input id="prof-name" class="form-input" name="fullName" type="text" required />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="prof-lang">Preferred Language</label>
+                <select id="prof-lang" class="form-select" name="preferredLanguage">
+                  <option value="en">English</option>
+                  <option value="hi">Hindi</option>
+                  <option value="kn">Kannada</option>
+                  <option value="ta">Tamil</option>
+                </select>
+              </div>
+              <div class="settings-actions-row">
+                <button type="submit" class="btn btn--primary btn--sm">Save Preferences</button>
+              </div>
+            </form>
+
+            <div class="settings-col">
+              <h3>Profile Photograph &amp; Security</h3>
+              <div class="settings-avatar-row">
+                <div id="settings-avatar-preview" class="avatar-circle avatar-circle--lg" aria-hidden="true">T</div>
+                <form id="avatar-upload-form" class="stack-sm" style="flex:1 1 auto;">
+                  <div class="settings-file-picker">
+                    <label for="settings-avatar-file" class="btn btn--secondary btn--sm">Choose Photo</label>
+                    <input id="settings-avatar-file" class="settings-file-input" type="file" name="avatar" accept="image/jpeg,image/png,image/webp" />
+                    <span id="settings-avatar-filename" class="form-hint">No file selected</span>
+                  </div>
+                  <div class="settings-actions-row">
+                    <button type="submit" class="btn btn--primary btn--sm">Upload Photo</button>
+                    <button type="button" id="btn-remove-avatar" class="btn btn--ghost btn--sm">Remove Photo</button>
+                  </div>
+                </form>
+              </div>
+              <div class="settings-security-foot">
+                <span class="form-hint">Active across linked browsers</span>
+                <button type="button" id="btn-revoke-all" class="btn btn--secondary btn--sm">Sign Out of All Devices</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="/js/pages/teacher.js"></script>
+</body>
+</html>

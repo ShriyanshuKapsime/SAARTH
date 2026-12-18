@@ -1,0 +1,86 @@
+:root {
+  /* SAARTH Core Palette: ["#c9cba3", "#ffe1a8", "#e26d5c", "#723d46", "#472d30"] */
+  --color-sage: #c9cba3;
+  --color-base: #ffe1a8;
+  --color-coral: #e26d5c;
+  --color-plum: #723d46;
+  --color-dark: #472d30;
+
+  /* Compatibility Aliases */
+  --color-cream: #ffe1a8;
+  --color-peach: #e26d5c;
+  --color-terracotta: #e26d5c;
+  --color-yellow: #ffe1a8;
+
+  /* Crisp Flat Editorial Surfaces & Ink (Zero Gradients, #ffe1a8 Base) */
+  --bg-page: #ffe1a8;
+  --bg-surface: #fff3da;
+  --bg-surface-warm: #c9cba3;
+  --bg-surface-yellow: #ffe1a8;
+  --bg-surface-peach: #f5cd9b;
+  --bg-surface-sage: #c9cba3;
+  --bg-input: #fff8eb;
+
+  --text-primary: #472d30;
+  --text-secondary: #5a383c;
+  --text-muted: #723d46;
+  --text-on-accent: #ffe1a8;
+
+  --accent-primary: #e26d5c;
+  --accent-primary-hover: #723d46;
+  --accent-terracotta: #e26d5c;
+  --accent-yellow: #ffe1a8;
+  --accent-plum: #723d46;
+  --accent-sage-dark: #472d30;
+
+  --border-subtle: rgba(71, 45, 48, 0.25);
+  --border-strong: #472d30;
+  --border-focus: #723d46;
+
+  --status-success-bg: #c9cba3;
+  --status-success-text: #472d30;
+  --status-warning-bg: #ffe1a8;
+  --status-warning-text: #472d30;
+  --status-error-bg: #e26d5c;
+  --status-error-text: #472d30;
+
+  /* Typography — Garamond Serif Family */
+  --font-sans: "Garamond", "EB Garamond", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.375rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2.25rem;
+  --text-hero: clamp(2.5rem, 5vw, 4rem);
+
+  --leading-tight: 1.14;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.7;
+
+  /* Spacing & Sharp Zero-Radius Geometry */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-8: 3rem;
+  --space-10: 4.5rem;
+  --space-12: 6rem;
+
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-pill: 0px;
+
+  /* Layout */
+  --container-max: 1140px;
+  --container-narrow: 760px;
+  --header-height: 72px;
+
+  /* Transitions */
+  --transition-fast: 160ms ease;
+  --transition-base: 260ms ease;
+}

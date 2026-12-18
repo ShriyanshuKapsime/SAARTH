@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffe1a8" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/assets/images/saarth-icon.jpg" type="image/jpeg" />
+  <title>Sign In | SAARTH</title>
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/auth.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="wordmark" aria-label="SAARTH Home">
+        <span class="wordmark-mark" aria-hidden="true"></span>
+        <span>SAARTH</span>
+      </a>
+      <a href="/register.html" class="btn btn--secondary btn--sm">Create Account</a>
+    </div>
+  </header>
+
+  <main class="auth-shell">
+    <div class="auth-card auth-card--narrow">
+      <!-- Sign In Panel -->
+      <section id="panel-login">
+        <div class="auth-header">
+          <h1>Sign in to SAARTH</h1>
+          <p>Use your registered email address or mobile number.</p>
+        </div>
+
+        <div id="login-alert" class="alert hidden" role="alert"></div>
+
+        <form id="login-form" class="auth-form">
+          <div class="form-field">
+            <label class="form-label" for="login-identifier">Email or Mobile Number</label>
+            <input id="login-identifier" class="form-input" name="identifier" type="text" autocomplete="username" required />
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="login-password">Password</label>
+            <input id="login-password" class="form-input" name="password" type="password" autocomplete="current-password" required />
+          </div>
+
+          <button type="submit" class="btn btn--primary">Sign In</button>
+        </form>
+
+        <div class="auth-links">
+          <button type="button" id="btn-show-forgot" class="text-link">Forgot password?</button>
+          <button type="button" id="btn-show-verify" class="text-link">Verify account</button>
+          <a href="/register.html">Create an account</a>
+        </div>
+      </section>
+
+      <!-- Account Recovery Panel -->
+      <section id="panel-forgot" class="hidden">
+        <div class="auth-header">
+          <h1>Recover your account</h1>
+          <p>Request a recovery token using your registered email or mobile number.</p>
+        </div>
+
+        <div id="forgot-alert" class="alert hidden" role="alert"></div>
+
+        <form id="forgot-form" class="auth-form">
+          <div class="form-field">
+            <label class="form-label" for="forgot-identifier">Email or Mobile Number</label>
+            <input id="forgot-identifier" class="form-input" type="text" required />
+          </div>
+          <button type="submit" class="btn btn--primary">Send Recovery Instructions</button>
+        </form>
+
+        <form id="reset-form" class="auth-form hidden" style="margin-top: 1.5rem;">
+          <div class="form-field">
+            <label class="form-label" for="reset-token">Recovery Token</label>
+            <input id="reset-token" class="form-input" type="text" required />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="reset-password">New Password</label>
+            <input id="reset-password" class="form-input" type="password" minlength="8" required />
+            <span class="form-hint">At least 8 characters with letters and numbers.</span>
+          </div>
+          <button type="submit" class="btn btn--primary">Update Password</button>
+        </form>
+
+        <div class="auth-links">
+          <button type="button" class="text-link btn-back-login">Back to Sign In</button>
+        </div>
+      </section>
+
+      <!-- Account Verification Panel -->
+      <section id="panel-verify" class="hidden">
+        <div class="auth-header">
+          <h1>Verify your account</h1>
+          <p>Enter the verification token or OTP sent to your email or mobile.</p>
+        </div>
+
+        <div id="verify-alert" class="alert hidden" role="alert"></div>
+
+        <form id="verify-form" class="auth-form">
+          <div class="form-field">
+            <label class="form-label" for="verify-channel">Channel</label>
+            <select id="verify-channel" class="form-select">
+              <option value="email">Email</option>
+              <option value="mobile">Mobile</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="verify-target">Email or Mobile</label>
+            <input id="verify-target" class="form-input" type="text" required />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="verify-token">Verification Token / OTP</label>
+            <input id="verify-token" class="form-input" type="text" required />
+          </div>
+          <button type="submit" class="btn btn--primary">Verify Account</button>
+        </form>
+
+        <div class="auth-links">
+          <button type="button" class="text-link btn-back-login">Back to Sign In</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="/js/pages/login.js"></script>
+</body>
+</html>

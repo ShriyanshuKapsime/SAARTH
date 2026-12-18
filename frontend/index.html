@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffe1a8" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/assets/images/saarth-icon.jpg" type="image/jpeg" />
+  <title>SAARTH | System for Accessible, Adaptive, Responsive and Transformative Holistic Learning</title>
+  <meta name="description" content="SAARTH: System for Accessible, Adaptive, Responsive and Transformative Holistic Learning with adaptive learning profiles, interactive knowledge graphs, voice-first tutoring, digital and skill labs, and offline continuity." />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/auth.css" />
+  <link rel="stylesheet" href="/css/landing.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body id="top">
+  <!-- Skiper9-Inspired Seamless Stairs Preloader (#472d30 -> Left-to-Right SAARTH -> Raise Stairs) -->
+  <div id="saarth-preloader" class="preloader" role="status" aria-label="Loading SAARTH">
+    <div class="preloader-stairs" aria-hidden="true">
+      <div class="preloader-stair"></div>
+      <div class="preloader-stair"></div>
+      <div class="preloader-stair"></div>
+      <div class="preloader-stair"></div>
+      <div class="preloader-stair"></div>
+      <div class="preloader-stair"></div>
+    </div>
+    <div class="preloader-center">
+      <div class="preloader-wordmark" aria-hidden="true">
+        <span class="preloader-letter">S</span><span class="preloader-letter">A</span><span class="preloader-letter">A</span><span class="preloader-letter">R</span><span class="preloader-letter">T</span><span class="preloader-letter">H</span>
+      </div>
+      <span class="preloader-sub">System for Accessible, Adaptive, Responsive and Transformative Holistic Learning</span>
+    </div>
+  </div>
+
+  <!-- Minimal Scroll-Triggered Navbar (Appears after scrolling past Hero) -->
+  <nav id="saarth-scroll-nav" class="saarth-scroll-nav" aria-label="Primary navigation" aria-hidden="true">
+    <div class="container saarth-scroll-nav-inner">
+      <a href="#top" class="saarth-scroll-brand" style="display:inline-flex;align-items:center;gap:0.55rem;"><img src="/assets/images/saarth-icon.jpg" alt="" width="28" height="28" style="border-radius:6px;object-fit:cover;" /><span>SAARTH</span></a>
+      <div class="saarth-scroll-actions">
+        <button type="button" id="nav-open-login" class="btn btn--secondary btn--sm">Login</button>
+        <button type="button" id="nav-open-signup" class="btn btn--primary btn--sm">Sign Up</button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <div class="journey-canvas">
+      <!-- Skiper19-Inspired Scroll-Driven Continuous Stroke (Above section backgrounds, under text) -->
+      <div class="journey-path-layer" aria-hidden="true">
+        <svg class="journey-path-svg" viewBox="0 0 1280 2800" preserveAspectRatio="none" overflow="visible">
+          <path
+            class="journey-path-stroke"
+            pathLength="1"
+            d="M 1030 95 C 1220 20, 1255 265, 1005 295 C 805 320, 765 140, 935 135 C 1105 130, 1175 375, 905 455 C 640 535, 220 490, 220 740 C 220 960, 1020 890, 1030 1140 C 1040 1380, 235 1295, 260 1560 C 285 1820, 1045 1740, 960 2015 C 885 2255, 240 2180, 310 2450 C 365 2655, 920 2640, 820 2790"
+          />
+        </svg>
+      </div>
+
+      <!-- Hero Section: SAARTH Title & Stroke Left + Animated Vignette Bloom Canvas2D Right -->
+      <section class="hero landing-section-content">
+        <div id="hero-lang-switcher-host" class="hero-lang-bar-host"></div>
+        <div class="container hero-layout">
+          <div class="hero-inner">
+            <div class="hero-brand-stage">
+              <h1 class="sr-only">SAARTH</h1>
+              <svg
+                class="hero-wordmark-svg"
+                viewBox="0 0 620 140"
+                role="img"
+                aria-label="SAARTH"
+              >
+                <text
+                  x="4"
+                  y="102"
+                  class="hero-wordmark-letter"
+                  font-family="Garamond, Georgia, serif"
+                  font-size="108"
+                  font-weight="700"
+                  letter-spacing="10"
+                >SAARTH</text>
+                <path
+                  class="hero-wordmark-underline"
+                  d="M 4 126 L 545 126"
+                />
+              </svg>
+
+              <p class="hero-full-title">
+                System for Accessible, Adaptive, Responsive and Transformative Holistic Learning
+              </p>
+              <p class="hero-lead">
+                Built to understand how each student learns, translate syllabus documents into interactive knowledge, speak across Indian languages, run practical science and coding labs, and continue working offline.
+              </p>
+            </div>
+
+            <div class="hero-actions">
+              <button type="button" id="open-login-modal" class="btn--hero-login">Login</button>
+              <button type="button" id="open-signup-modal" class="btn--hero-signup">Sign Up</button>
+            </div>
+
+            <span class="hero-scroll-note">Scroll to follow the learning architecture</span>
+          </div>
+
+          <!-- Canvas2D "Vignette Bloom" Artwork (Left-Facing Learner Looking Toward Light) -->
+          <div class="hero-art-panel">
+            <div class="hero-art-frame">
+              <canvas
+                id="hero-vignette-bloom"
+                class="hero-ascii-canvas"
+                aria-label="Animated mosaic artwork depicting a learner facing light toward SAARTH"
+              ></canvas>
+              <div class="hero-art-caption">Towards the Light</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Inside the SAARTH System — Skiper31 Scroll-Driven Text & Icon Float-and-Settle -->
+      <section class="workflow-band landing-section-content" aria-label="Platform Capabilities">
+        <div class="container">
+          <div class="workflow-heading-row">
+            <h2 data-skiper31-heading>Inside the SAARTH System</h2>
+            <span class="workflow-sublabel">From Cognitive Insight to Offline Mastery</span>
+          </div>
+
+          <div class="workflow-stream">
+            <article class="workflow-item" data-skiper31-row>
+              <span class="workflow-num">01</span>
+              <div class="workflow-title-wrap">
+                <span class="workflow-icon-badge" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/>
+                  </svg>
+                </span>
+                <h3 class="workflow-title">Stage 1 Learning Profile Assessment</h3>
+              </div>
+              <p class="workflow-desc">
+                Evaluates twelve Cognitive and Neurodevelopmental Variation dimensions through calibrated visual, numerical, language, working-memory, and reasoning tasks paired with live response telemetry without clinical labels.
+              </p>
+            </article>
+
+            <article class="workflow-item" data-skiper31-row>
+              <span class="workflow-num">02</span>
+              <div class="workflow-title-wrap">
+                <span class="workflow-icon-badge" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><line x1="8.5" y1="7.5" x2="15.5" y2="7.5"/><line x1="7.2" y1="8.7" x2="10.8" y2="15.3"/><line x1="16.8" y1="8.7" x2="13.2" y2="15.3"/>
+                  </svg>
+                </span>
+                <h3 class="workflow-title">Syllabus Knowledge Graph and Adaptive Lessons</h3>
+              </div>
+              <p class="workflow-desc">
+                Transforms teacher-uploaded PDFs into structured Master Learning Templates, a thirteen-view Knowledge Graph, and multiformat learning blocks gated by mastery quizzes.
+              </p>
+            </article>
+
+            <article class="workflow-item" data-skiper31-row>
+              <span class="workflow-num">03</span>
+              <div class="workflow-title-wrap">
+                <span class="workflow-icon-badge" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/>
+                  </svg>
+                </span>
+                <h3 class="workflow-title">Personalized Voice-First AI Tutor</h3>
+              </div>
+              <p class="workflow-desc">
+                Grounds personalized explanations in verified chapter concepts, formulas, and each learner's active cognitive profile, paired with natural speech recognition and voice narration.
+              </p>
+            </article>
+
+            <article class="workflow-item" data-skiper31-row>
+              <span class="workflow-num">04</span>
+              <div class="workflow-title-wrap">
+                <span class="workflow-icon-badge" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M9 3h6"/><path d="M10 3v5l-5.5 9.5A2 2 0 0 0 6.2 20h11.6a2 2 0 0 0 1.7-2.5L14 8V3"/>
+                  </svg>
+                </span>
+                <h3 class="workflow-title">Digital Laboratory and Skill Lab Studios</h3>
+              </div>
+              <p class="workflow-desc">
+                Lets students wire circuits and run titrations on 3D Physics and Chemistry benches, build across six Coding IDE tracks, and explore rupee compounding in the Finance Studio.
+              </p>
+            </article>
+
+            <article class="workflow-item" data-skiper31-row>
+              <span class="workflow-num">05</span>
+              <div class="workflow-title-wrap">
+                <span class="workflow-icon-badge" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+                  </svg>
+                </span>
+                <h3 class="workflow-title">Sarthi Controller and Offline Sync</h3>
+              </div>
+              <p class="workflow-desc">
+                Enables voice navigation and in-page action control via Sarthi, plus SHA-256 verified IndexedDB packages synchronized idempotently across School Hubs and cloud servers.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Four Connected Portals — Translucent Blocks with Portal Emblems Behind Concise Text -->
+      <section class="portals-band landing-section-content" aria-label="Four Portals">
+        <div class="container">
+          <h2 class="reveal-target">Four Portals Connected as One</h2>
+          <div class="portals-stream">
+            <article class="portal-col reveal-target">
+              <svg class="portal-col-bg-art" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M10 16h18v34H10z"/><path d="M36 16h18v34H36z"/><path d="M28 20h8"/><path d="M16 26h6M16 34h6M42 26h6M42 34h6"/>
+              </svg>
+              <h3>Student</h3>
+              <p>Adaptive chapters, 3D labs, Coding and Finance studios, AI Tutor, and offline packs.</p>
+            </article>
+
+            <article class="portal-col reveal-target">
+              <svg class="portal-col-bg-art" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="8" y="12" width="48" height="32"/><line x1="20" y1="52" x2="32" y2="44"/><line x1="44" y1="52" x2="32" y2="44"/><circle cx="24" cy="28" r="4"/><circle cx="40" cy="24" r="4"/><line x1="27" y1="27" x2="36" y2="25"/>
+              </svg>
+              <h3>Teacher</h3>
+              <p>Upload PDFs, review knowledge graphs and blocks, assign labs, and view class insights.</p>
+            </article>
+
+            <article class="portal-col reveal-target">
+              <svg class="portal-col-bg-art" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polygon points="32 10 54 22 10 22"/><line x1="16" y1="22" x2="16" y2="48"/><line x1="32" y1="22" x2="32" y2="48"/><line x1="48" y1="22" x2="48" y2="48"/><rect x="10" y="48" width="44" height="6"/>
+              </svg>
+              <h3>Institute</h3>
+              <p>Generate institute and class codes, organize subjects, and oversee campus progress.</p>
+            </article>
+
+            <article class="portal-col reveal-target">
+              <svg class="portal-col-bg-art" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="24" cy="24" r="7"/><circle cx="42" cy="28" r="5"/><path d="M12 50c0-8 5-13 12-13s12 5 12 13"/><path d="M35 50c0-6 3-10 8-10s8 4 8 10"/>
+              </svg>
+              <h3>Parent</h3>
+              <p>Link securely to your child, review support needs, and follow steady milestones.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Multilingual Voice Support -->
+      <section class="language-band landing-section-content" aria-label="Multilingual Support">
+        <div class="container language-grid">
+          <div class="reveal-target">
+            <h2>Learning in Your Own Voice</h2>
+            <p>
+              SAARTH separates language preference from cognitive evaluation. Learners read, listen, and speak in the language they think in while preserving academic clarity.
+            </p>
+          </div>
+
+          <ul class="prompt-flow reveal-target">
+            <li class="prompt-line">
+              "Explain Ohm's Law step by step with an everyday circuit example."
+            </li>
+            <li class="prompt-line">
+              "Teach this chapter in Hindi."
+              <span class="prompt-native">इस अध्याय को सरल हिंदी में समझाएं।</span>
+            </li>
+            <li class="prompt-line">
+              "Help me understand this formula in Kannada."
+              <span class="prompt-native">ಈ ಸೂತ್ರವನ್ನು ಕನ್ನಡದಲ್ಲಿ ವಿವರಿಸಿ.</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="saarth-mini-footer">
+    <div class="container saarth-mini-footer-inner">
+      <span class="saarth-mini-brand">SAARTH</span>
+      <span class="saarth-mini-quote">One steady guide for everyone.</span>
+    </div>
+  </footer>
+
+  <!-- Auth Modal: Login & Dynamic Role-Based Sign Up -->
+  <div id="saarth-auth-modal" class="saarth-modal-backdrop hidden" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="saarth-modal-title">
+    <div class="saarth-modal-dialog">
+      <div class="saarth-modal-head">
+        <div>
+          <span id="saarth-modal-title" class="saarth-mini-brand" style="color:#472d30;">SAARTH</span>
+        </div>
+        <div class="saarth-modal-tabs" role="tablist" aria-label="Authentication Mode">
+          <button type="button" class="saarth-modal-tab" data-auth-mode="login" aria-selected="true">Login</button>
+          <button type="button" class="saarth-modal-tab" data-auth-mode="signup" aria-selected="false">Sign Up</button>
+        </div>
+        <button type="button" id="close-auth-modal" class="saarth-modal-close">Close</button>
+      </div>
+
+      <!-- LOGIN VIEW -->
+      <section id="modal-view-login">
+        <div class="auth-header">
+          <h2>Sign in to SAARTH</h2>
+          <p>Use your registered email address or mobile number.</p>
+        </div>
+
+        <div id="modal-login-alert" class="alert hidden" role="alert"></div>
+
+        <form id="modal-login-form" class="auth-form">
+          <div class="form-field">
+            <label class="form-label" for="modal-login-identifier">Email or Mobile Number</label>
+            <input id="modal-login-identifier" class="form-input" name="identifier" type="text" autocomplete="username" required />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="modal-login-password">Password</label>
+            <input id="modal-login-password" class="form-input" name="password" type="password" autocomplete="current-password" required />
+          </div>
+          <button type="submit" class="btn btn--primary">Login</button>
+        </form>
+
+        <div class="auth-links">
+          <button type="button" id="modal-show-forgot" class="text-link">Forgot password?</button>
+          <button type="button" id="modal-show-verify" class="text-link">Verify account</button>
+        </div>
+      </section>
+
+      <!-- FORGOT PASSWORD VIEW -->
+      <section id="modal-view-forgot" class="hidden">
+        <div class="auth-header">
+          <h2>Recover your account</h2>
+          <p>Enter your registered email or mobile number.</p>
+        </div>
+        <div id="modal-forgot-alert" class="alert hidden" role="alert"></div>
+        <form id="modal-forgot-form" class="auth-form">
+          <div class="form-field">
+            <label class="form-label" for="modal-forgot-identifier">Email or Mobile Number</label>
+            <input id="modal-forgot-identifier" class="form-input" type="text" required />
+          </div>
+          <button type="submit" class="btn btn--primary">Send Recovery Token</button>
+        </form>
+        <form id="modal-reset-form" class="auth-form hidden" style="margin-top: 1.25rem;">
+          <div class="form-field">
+            <label class="form-label" for="modal-reset-token">Recovery Token</label>
+            <input id="modal-reset-token" class="form-input" type="text" required />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="modal-reset-password">New Password</label>
+            <input id="modal-reset-password" class="form-input" type="password" minlength="8" required />
+          </div>
+          <button type="submit" class="btn btn--primary">Update Password</button>
+        </form>
+        <div class="auth-links">
+          <button type="button" class="text-link modal-back-login">Back to Login</button>
+        </div>
+      </section>
+
+      <!-- VERIFY ACCOUNT VIEW -->
+      <section id="modal-view-verify" class="hidden">
+        <div class="auth-header">
+          <h2>Verify your account</h2>
+          <p>Enter the verification token sent to your email or mobile.</p>
+        </div>
+        <div id="modal-verify-alert" class="alert hidden" role="alert"></div>
+        <form id="modal-verify-form" class="auth-form">
+          <div class="form-field">
+            <label class="form-label" for="modal-verify-channel">Channel</label>
+            <select id="modal-verify-channel" class="form-select">
+              <option value="email">Email</option>
+              <option value="mobile">Mobile</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="modal-verify-target">Email or Mobile</label>
+            <input id="modal-verify-target" class="form-input" type="text" required />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="modal-verify-token">Verification Token / OTP</label>
+            <input id="modal-verify-token" class="form-input" type="text" required />
+          </div>
+          <button type="submit" class="btn btn--primary">Verify Account</button>
+        </form>
+        <div class="auth-links">
+          <button type="button" class="text-link modal-back-login">Back to Login</button>
+        </div>
+      </section>
+
+      <!-- SIGN UP VIEW (4 Roles with Distinct Dynamic Fields) -->
+      <section id="modal-view-signup" class="hidden">
+        <div class="auth-header">
+          <h2>Create your SAARTH account</h2>
+          <p>Select your portal role to load the required registration fields.</p>
+        </div>
+
+        <div class="role-selector role-selector--4" role="tablist" aria-label="Select portal role">
+          <button type="button" class="role-tab modal-role-tab" role="tab" data-role="student" aria-selected="true">Student</button>
+          <button type="button" class="role-tab modal-role-tab" role="tab" data-role="teacher" aria-selected="false">Teacher</button>
+          <button type="button" class="role-tab modal-role-tab" role="tab" data-role="parent" aria-selected="false">Parent</button>
+          <button type="button" class="role-tab modal-role-tab" role="tab" data-role="institute" aria-selected="false">Institute</button>
+        </div>
+
+        <div id="modal-signup-alert" class="alert hidden" role="alert"></div>
+
+        <!-- STUDENT FORM -->
+        <form id="modal-form-student" class="auth-form" enctype="multipart/form-data">
+          <div class="form-field">
+            <span class="form-label">Learning Pathway</span>
+            <div class="pathway-toggle">
+              <button type="button" class="pathway-option modal-pathway-option" data-pathway="independent" aria-pressed="true">
+                <strong>Independent Learner</strong>
+                <span>Learn without a school ID</span>
+              </button>
+              <button type="button" class="pathway-option modal-pathway-option" data-pathway="institution" aria-pressed="false">
+                <strong>School / College Student</strong>
+                <span>Join with Institution and Class Code</span>
+              </button>
+            </div>
+            <input type="hidden" name="studentType" id="modal-studentType" value="independent" />
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="modal-stu-name">Full Name</label>
+            <input id="modal-stu-name" class="form-input" name="fullName" type="text" required />
+          </div>
+
+          <div class="auth-row-2">
+            <div class="form-field">
+              <label class="form-label" for="modal-stu-email">Email *</label>
+              <input id="modal-stu-email" class="form-input" name="email" type="email" required />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="modal-stu-mobile">Mobile Number (10 digits) *</label>
+              <input id="modal-stu-mobile" class="form-input" name="mobile" type="tel" inputmode="numeric" pattern="[1-9][0-9]{9}" minlength="10" maxlength="10" placeholder="10-digit mobile number" title="Enter an exact 10-digit mobile number" required />
+            </div>
+          </div>
+
+          <div class="auth-row-2">
+            <div class="form-field">
+              <label class="form-label" for="modal-stu-age-range">Age Range</label>
+              <select id="modal-stu-age-range" class="form-select" name="ageRange" required>
+                <option value="">Select age range</option>
+                <option value="under_13">Under 13</option>
+                <option value="13_to_17">13 – 17</option>
+                <option value="18_to_24">18 – 24</option>
+                <option value="25_plus">25+</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="modal-stu-lang">Preferred Language</label>
+              <select id="modal-stu-lang" class="form-select" name="preferredLanguage">
+                <option value="en">English</option>
+                <option value="hi">Hindi</option>
+                <option value="kn">Kannada</option>
+                <option value="ta">Tamil</option>
+                <option value="te">Telugu</option>
+                <option value="mr">Marathi</option>
+                <option value="bn">Bengali</option>
+                <option value="ml">Malayalam</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="modal-minor-consent-box" class="alert alert--warning hidden">
+            Because you are under 18, a parent or guardian consent link is recommended for minor protections.
+            <div class="form-field" style="margin-top: 0.65rem;">
+              <label class="form-label" for="modal-stu-guardian-contact">Parent / Guardian Email or Mobile (Optional now)</label>
+              <input id="modal-stu-guardian-contact" class="form-input" name="guardianContact" type="text" />
+            </div>
+          </div>
+
+          <div id="modal-independent-fields" class="form-field">
+            <label class="form-label" for="modal-stu-stage">Learning Level / Stage</label>
+            <select id="modal-stu-stage" class="form-select" name="educationalStage">
+              <option value="">Select stage</option>
+              <option value="Primary School">Primary School</option>
+              <option value="Middle School">Middle School</option>
+              <option value="High School">High School</option>
+              <option value="College / University">College / University</option>
+              <option value="Self-Directed / Skill Learner">Self-Directed / Skill Learner</option>
+            </select>
+          </div>
+
+          <div id="modal-institution-fields" class="stack-md hidden">
+            <div class="auth-row-2">
+              <div class="form-field">
+                <label class="form-label" for="modal-stu-inst-code">Institution Code</label>
+                <input id="modal-stu-inst-code" class="form-input" name="institutionCode" type="text" placeholder="e.g., INST-A1B2C3D4" />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="modal-stu-class-code">Class Code (Optional)</label>
+                <input id="modal-stu-class-code" class="form-input" name="classCode" type="text" placeholder="e.g., CLS-1234ABCD" />
+              </div>
+            </div>
+            <div class="auth-row-2">
+              <div class="form-field">
+                <label class="form-label" for="modal-stu-grade">Class, Grade or Course</label>
+                <input id="modal-stu-grade" class="form-input" name="gradeOrCourse" type="text" placeholder="e.g., Grade 9" />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="modal-stu-inst-id">Institutional ID (Optional)</label>
+                <input id="modal-stu-inst-id" class="form-input" name="institutionalIdProvided" type="text" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="modal-stu-password">Password</label>
+            <input id="modal-stu-password" class="form-input" name="password" type="password" minlength="8" required />
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="modal-stu-avatar">Profile Photograph (Optional)</label>
+            <input id="modal-stu-avatar" class="form-input" name="avatar" type="file" accept="image/jpeg,image/png,image/webp" />
+          </div>
+
+          <button type="submit" class="btn btn--primary">Create Student Account</button>
+        </form>
+
+        <!-- TEACHER FORM -->
+        <form id="modal-form-teacher" class="auth-form hidden" enctype="multipart/form-data">
+          <div class="form-field">
+            <label class="form-label" for="modal-tch-name">Full Name</label>
+            <input id="modal-tch-name" class="form-input" name="fullName" type="text" required />
+          </div>
+          <div class="auth-row-2">
+            <div class="form-field">
+              <label class="form-label" for="modal-tch-email">Email *</label>
+              <input id="modal-tch-email" class="form-input" name="email" type="email" required />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="modal-tch-mobile">Mobile Number (10 digits) *</label>
+              <input id="modal-tch-mobile" class="form-input" name="mobile" type="tel" inputmode="numeric" pattern="[1-9][0-9]{9}" minlength="10" maxlength="10" placeholder="10-digit mobile number" title="Enter an exact 10-digit mobile number" required />
+            </div>
+          </div>
+          <div class="auth-row-2">
+            <div class="form-field">
+              <label class="form-label" for="modal-tch-role">Teaching Role</label>
+              <input id="modal-tch-role" class="form-input" name="teachingRole" type="text" placeholder="e.g., High School Teacher" required />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="modal-tch-subject">Subject / Teaching Area</label>
+              <input id="modal-tch-subject" class="form-input" name="subjectArea" type="text" placeholder="e.g., Mathematics, Physics" required />
+            </div>
+          </div>
+          <div class="auth-row-2">
+            <div class="form-field">
+              <label class="form-label" for="modal-tch-inst-code">Institution ID</label>
+              <input id="modal-tch-inst-code" class="form-input" name="institutionCode" type="text" placeholder="e.g., INST-A1B2C3D4" required />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="modal-tch-class-code">Class Code (Optional)</label>
+              <input id="modal-tch-class-code" class="form-input" name="classCode" type="text" placeholder="e.g., CLS-1234ABCD" />
+            </div>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="modal-tch-password">Password</label>
+            <input id="modal-tch-password" class="form-input" name="password" type="password" minlength="8" required />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="modal-tch-avatar">Profile Photograph (Optional)</label>
+            <input id="modal-tch-avatar" class="form-input" name="avatar" type="file" accept="image/jpeg,image/png,image/webp" />
+          </div>
+          <button type="submit" class="btn btn--primary">Register as Teacher</button>
+        </form>
+
+        <!-- PARENT FORM -->
+        <form id="modal-form-parent" class="auth-form hidden">
+          <div class="form-field">
+            <label class="form-label" for="modal-par-name">Full Name</label>
+            <input id="modal-par-name" class="form-input" name="fullName" type="text" required />
+          </div>
+          <div class="auth-row-2">
+            <div class="form-field">
+              <label class="form-label" for="modal-par-email">Email *</label>
+              <input id="modal-par-email" class="form-input" name="email" type="email" required />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="modal-par-mobile">Mobile Number (10 digits) *</label>
+              <input id="modal-par-mobile" class="form-input" name="mobile" type="tel" inputmode="numeric" pattern="[1-9][0-9]{9}" minlength="10" maxlength="10" placeholder="10-digit mobile number" title="Enter an exact 10-digit mobile number" required />
+            </div>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="modal-par-lang">Preferred Language</label>
+            <select id="modal-par-lang" class="form-select" name="preferredLanguage">
+              <option value="en">English</option>
+              <option value="hi">Hindi</option>
+              <option value="kn">Kannada</option>
+              <option value="ta">Tamil</option>
+              <option value="te">Telugu</option>
+              <option value="mr">Marathi</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="modal-par-password">Password</label>
+            <input id="modal-par-password" class="form-input" name="password" type="password" minlength="8" required />
+          </div>
+          <button type="submit" class="btn btn--primary">Create Parent Account</button>
+        </form>
+
+        <!-- INSTITUTE FORM -->
+        <form id="modal-form-institute" class="auth-form hidden">
+          <div class="form-field">
+            <label class="form-label" for="modal-inst-admin-name">Institute Manager Full Name</label>
+            <input id="modal-inst-admin-name" class="form-input" name="fullName" type="text" required />
+          </div>
+          <div class="auth-row-2">
+            <div class="form-field">
+              <label class="form-label" for="modal-inst-admin-email">Manager Email *</label>
+              <input id="modal-inst-admin-email" class="form-input" name="email" type="email" required />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="modal-inst-admin-mobile">Manager Mobile (10 digits) *</label>
+              <input id="modal-inst-admin-mobile" class="form-input" name="mobile" type="tel" inputmode="numeric" pattern="[1-9][0-9]{9}" minlength="10" maxlength="10" placeholder="10-digit mobile number" title="Enter an exact 10-digit mobile number" required />
+            </div>
+          </div>
+          <div class="auth-row-2">
+            <div class="form-field">
+              <label class="form-label" for="modal-inst-name">Institution Name</label>
+              <input id="modal-inst-name" class="form-input" name="institutionName" type="text" required />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="modal-inst-type">Institution Type</label>
+              <select id="modal-inst-type" class="form-select" name="institutionType">
+                <option value="school">School</option>
+                <option value="college">College</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="modal-inst-address">Address</label>
+            <input id="modal-inst-address" class="form-input" name="address" type="text" />
+          </div>
+          <div class="auth-row-2">
+            <div class="form-field">
+              <label class="form-label" for="modal-inst-city">City</label>
+              <input id="modal-inst-city" class="form-input" name="city" type="text" />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="modal-inst-state">State</label>
+              <input id="modal-inst-state" class="form-input" name="state" type="text" />
+            </div>
+          </div>
+          <div class="auth-row-2">
+            <div class="form-field">
+              <label class="form-label" for="modal-inst-contact-email">Institution Contact Email</label>
+              <input id="modal-inst-contact-email" class="form-input" name="contactEmail" type="email" />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="modal-inst-year">Academic Year</label>
+              <input id="modal-inst-year" class="form-input" name="academicYear" type="text" value="2026-27" required />
+            </div>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="modal-inst-password">Password</label>
+            <input id="modal-inst-password" class="form-input" name="password" type="password" minlength="8" required />
+          </div>
+          <button type="submit" class="btn btn--primary">Register Institute and Generate ID</button>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <script type="module" src="/js/pages/landing.js"></script>
+</body>
+</html>

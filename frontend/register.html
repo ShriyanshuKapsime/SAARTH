@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/assets/images/saarth-icon.jpg" type="image/jpeg" />
+  <title>Create Account | SAARTH</title>
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/auth.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="wordmark" aria-label="SAARTH Home">
+        <span class="wordmark-mark" aria-hidden="true"></span>
+        <span>SAARTH</span>
+      </a>
+      <a href="/login.html" class="btn btn--secondary btn--sm">Sign In</a>
+    </div>
+  </header>
+
+  <main class="auth-shell">
+    <div class="auth-card">
+      <div class="auth-header">
+        <h1>Create your SAARTH account</h1>
+        <p>Choose your role to begin. No school ID is required for independent learners.</p>
+      </div>
+
+      <div class="role-selector role-selector--4" role="tablist" aria-label="Select your portal role">
+        <button type="button" class="role-tab" role="tab" data-role="student" aria-selected="true">Student</button>
+        <button type="button" class="role-tab" role="tab" data-role="teacher" aria-selected="false">Teacher</button>
+        <button type="button" class="role-tab" role="tab" data-role="parent" aria-selected="false">Parent</button>
+        <button type="button" class="role-tab" role="tab" data-role="institute" aria-selected="false">Institute</button>
+      </div>
+
+      <div id="register-alert" class="alert hidden" role="alert"></div>
+
+      <!-- STUDENT REGISTRATION -->
+      <form id="form-student" class="auth-form" enctype="multipart/form-data">
+        <div class="form-field">
+          <span class="form-label">Learning Pathway</span>
+          <div class="pathway-toggle">
+            <button type="button" class="pathway-option" data-pathway="independent" aria-pressed="true">
+              <strong>Independent Learner</strong>
+              <span>Join without a school or college ID</span>
+            </button>
+            <button type="button" class="pathway-option" data-pathway="institution" aria-pressed="false">
+              <strong>School / College Student</strong>
+              <span>Associate with an institution (ID optional)</span>
+            </button>
+          </div>
+          <input type="hidden" name="studentType" id="studentType" value="independent" />
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="stu-name">Full Name</label>
+          <input id="stu-name" class="form-input" name="fullName" type="text" required />
+        </div>
+
+        <div class="auth-row-2">
+          <div class="form-field">
+            <label class="form-label" for="stu-email">Email *</label>
+            <input id="stu-email" class="form-input" name="email" type="email" required />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="stu-mobile">Mobile Number (10 digits) *</label>
+            <input id="stu-mobile" class="form-input" name="mobile" type="tel" inputmode="numeric" pattern="[1-9][0-9]{9}" minlength="10" maxlength="10" placeholder="10-digit mobile number" title="Enter an exact 10-digit mobile number" required />
+          </div>
+        </div>
+
+        <div class="auth-row-2">
+          <div class="form-field">
+            <label class="form-label" for="stu-age-range">Age Range</label>
+            <select id="stu-age-range" class="form-select" name="ageRange" required>
+              <option value="">Select age range</option>
+              <option value="under_13">Under 13</option>
+              <option value="13_to_17">13 – 17</option>
+              <option value="18_to_24">18 – 24</option>
+              <option value="25_plus">25+</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="stu-lang">Preferred Language</label>
+            <select id="stu-lang" class="form-select" name="preferredLanguage">
+              <option value="en">English</option>
+              <option value="hi">Hindi</option>
+              <option value="kn">Kannada</option>
+              <option value="ta">Tamil</option>
+              <option value="te">Telugu</option>
+              <option value="mr">Marathi</option>
+              <option value="bn">Bengali</option>
+              <option value="ml">Malayalam</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="minor-consent-box" class="alert alert--warning hidden">
+          Because you are under 18, a parent or guardian consent link will be required for full minor protections.
+          <div class="form-field" style="margin-top: 0.65rem;">
+            <label class="form-label" for="stu-guardian-contact">Parent / Guardian Email or Mobile (Optional now)</label>
+            <input id="stu-guardian-contact" class="form-input" name="guardianContact" type="text" />
+          </div>
+        </div>
+
+        <div id="independent-fields" class="form-field">
+          <label class="form-label" for="stu-stage">Learning Level / Stage</label>
+          <select id="stu-stage" class="form-select" name="educationalStage">
+            <option value="">Select stage</option>
+            <option value="Primary School">Primary School</option>
+            <option value="Middle School">Middle School</option>
+            <option value="High School">High School</option>
+            <option value="College / University">College / University</option>
+            <option value="Self-Directed / Skill Learner">Self-Directed / Skill Learner</option>
+          </select>
+        </div>
+
+        <div id="institution-fields" class="stack-md hidden">
+          <div class="auth-row-2">
+            <div class="form-field">
+              <label class="form-label" for="stu-inst-code">Institution Code</label>
+              <input id="stu-inst-code" class="form-input" name="institutionCode" type="text" placeholder="e.g., INST-A1B2C3D4" />
+              <span class="form-hint">Provided by your school, college, or teacher.</span>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="stu-class-code">Class Code (Optional)</label>
+              <input id="stu-class-code" class="form-input" name="classCode" type="text" placeholder="e.g., CLS-1234ABCD" />
+              <span class="form-hint">Enrol directly in a class during signup.</span>
+            </div>
+          </div>
+          <div class="auth-row-2">
+            <div class="form-field">
+              <label class="form-label" for="stu-grade">Class, Grade or Course</label>
+              <input id="stu-grade" class="form-input" name="gradeOrCourse" type="text" placeholder="e.g., Grade 9 or B.Sc." />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="stu-inst-id">Institutional ID (Optional)</label>
+              <input id="stu-inst-id" class="form-input" name="institutionalIdProvided" type="text" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="stu-password">Password</label>
+          <input id="stu-password" class="form-input" name="password" type="password" minlength="8" required />
+          <span class="form-hint">At least 8 characters with letters and numbers.</span>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="stu-avatar">Profile Photograph (Optional)</label>
+          <input id="stu-avatar" class="form-input" name="avatar" type="file" accept="image/jpeg,image/png,image/webp" />
+          <span class="form-hint">JPEG, PNG, or WebP up to 2 MB. Used only as a profile image.</span>
+        </div>
+
+        <button type="submit" class="btn btn--primary">Create Student Account</button>
+      </form>
+
+      <!-- TEACHER REGISTRATION -->
+      <form id="form-teacher" class="auth-form hidden" enctype="multipart/form-data">
+        <div class="form-field">
+          <label class="form-label" for="tch-name">Full Name</label>
+          <input id="tch-name" class="form-input" name="fullName" type="text" required />
+        </div>
+
+        <div class="auth-row-2">
+          <div class="form-field">
+            <label class="form-label" for="tch-email">Email *</label>
+            <input id="tch-email" class="form-input" name="email" type="email" required />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="tch-mobile">Mobile Number (10 digits) *</label>
+            <input id="tch-mobile" class="form-input" name="mobile" type="tel" inputmode="numeric" pattern="[1-9][0-9]{9}" minlength="10" maxlength="10" placeholder="10-digit mobile number" title="Enter an exact 10-digit mobile number" required />
+          </div>
+        </div>
+
+        <div class="auth-row-2">
+          <div class="form-field">
+            <label class="form-label" for="tch-role">Teaching Role</label>
+            <input id="tch-role" class="form-input" name="teachingRole" type="text" placeholder="e.g., High School Teacher" required />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="tch-subject">Subject / Teaching Area</label>
+            <input id="tch-subject" class="form-input" name="subjectArea" type="text" placeholder="e.g., Mathematics, Science" required />
+          </div>
+        </div>
+
+        <div class="auth-row-2">
+          <div class="form-field">
+            <label class="form-label" for="tch-inst-code">Institution ID</label>
+            <input id="tch-inst-code" class="form-input" name="institutionCode" type="text" placeholder="e.g., INST-A1B2C3D4" required />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="tch-class-code">Class Code (Optional)</label>
+            <input id="tch-class-code" class="form-input" name="classCode" type="text" placeholder="e.g., CLS-1234ABCD" />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="tch-password">Password</label>
+          <input id="tch-password" class="form-input" name="password" type="password" minlength="8" required />
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="tch-avatar">Profile Photograph (Optional)</label>
+          <input id="tch-avatar" class="form-input" name="avatar" type="file" accept="image/jpeg,image/png,image/webp" />
+        </div>
+
+        <button type="submit" class="btn btn--primary">Register as Teacher</button>
+      </form>
+
+      <!-- PARENT REGISTRATION -->
+      <form id="form-parent" class="auth-form hidden">
+        <div class="alert alert--warning">
+          After registering, you can request a secure link to your child's account from the Parent Portal.
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="par-name">Full Name</label>
+          <input id="par-name" class="form-input" name="fullName" type="text" required />
+        </div>
+
+        <div class="auth-row-2">
+          <div class="form-field">
+            <label class="form-label" for="par-email">Email *</label>
+            <input id="par-email" class="form-input" name="email" type="email" required />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="par-mobile">Mobile Number (10 digits) *</label>
+            <input id="par-mobile" class="form-input" name="mobile" type="tel" inputmode="numeric" pattern="[1-9][0-9]{9}" minlength="10" maxlength="10" placeholder="10-digit mobile number" title="Enter an exact 10-digit mobile number" required />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="par-lang">Preferred Language</label>
+          <select id="par-lang" class="form-select" name="preferredLanguage">
+            <option value="en">English</option>
+            <option value="hi">Hindi</option>
+            <option value="kn">Kannada</option>
+            <option value="ta">Tamil</option>
+            <option value="te">Telugu</option>
+            <option value="mr">Marathi</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="par-password">Password</label>
+          <input id="par-password" class="form-input" name="password" type="password" minlength="8" required />
+        </div>
+
+        <button type="submit" class="btn btn--primary">Create Parent Account</button>
+      </form>
+
+      <!-- INSTITUTE REGISTRATION & SETUP -->
+      <form id="form-institute" class="auth-form hidden">
+        <div class="form-field">
+          <label class="form-label" for="inst-admin-name">Institute Manager Full Name</label>
+          <input id="inst-admin-name" class="form-input" name="fullName" type="text" required />
+        </div>
+
+        <div class="auth-row-2">
+          <div class="form-field">
+            <label class="form-label" for="inst-admin-email">Manager Email *</label>
+            <input id="inst-admin-email" class="form-input" name="email" type="email" required />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="inst-admin-mobile">Manager Mobile (10 digits) *</label>
+            <input id="inst-admin-mobile" class="form-input" name="mobile" type="tel" inputmode="numeric" pattern="[1-9][0-9]{9}" minlength="10" maxlength="10" placeholder="10-digit mobile number" title="Enter an exact 10-digit mobile number" required />
+          </div>
+        </div>
+
+        <div class="auth-row-2">
+          <div class="form-field">
+            <label class="form-label" for="inst-name">Institution Name</label>
+            <input id="inst-name" class="form-input" name="institutionName" type="text" required />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="inst-type">Institution Type</label>
+            <select id="inst-type" class="form-select" name="institutionType">
+              <option value="school">School</option>
+              <option value="college">College</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="inst-address">Address</label>
+          <input id="inst-address" class="form-input" name="address" type="text" />
+        </div>
+
+        <div class="auth-row-2">
+          <div class="form-field">
+            <label class="form-label" for="inst-city">City</label>
+            <input id="inst-city" class="form-input" name="city" type="text" />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="inst-state">State</label>
+            <input id="inst-state" class="form-input" name="state" type="text" />
+          </div>
+        </div>
+
+        <div class="auth-row-2">
+          <div class="form-field">
+            <label class="form-label" for="inst-contact-email">Institution Contact Email</label>
+            <input id="inst-contact-email" class="form-input" name="contactEmail" type="email" />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="inst-year">Academic Year</label>
+            <input id="inst-year" class="form-input" name="academicYear" type="text" value="2026-27" required />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="inst-password">Password</label>
+          <input id="inst-password" class="form-input" name="password" type="password" minlength="8" required />
+        </div>
+
+        <button type="submit" class="btn btn--primary">Register Institute &amp; Generate ID</button>
+      </form>
+
+      <div class="auth-links">
+        <span>Already have an account? <a href="/login.html">Sign in</a></span>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="/js/pages/register.js"></script>
+</body>
+</html>

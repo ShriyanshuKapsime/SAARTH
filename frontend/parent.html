@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffe1a8" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/assets/images/saarth-icon.jpg" type="image/jpeg" />
+  <title>Parent Portal | SAARTH</title>
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/portals.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+  <div class="portal-layout">
+    <aside id="portal-sidebar" class="portal-sidebar">
+      <a href="/" class="wordmark">
+        <span class="wordmark-mark" aria-hidden="true"></span>
+        <span>SAARTH</span>
+      </a>
+
+      <nav aria-label="Parent Portal Navigation">
+        <ul class="portal-nav">
+          <li><button type="button" data-section="children" aria-current="page">Linked Children</button></li>
+          <li><button type="button" data-section="progress">Progress &amp; Activities</button></li>
+          <li><button type="button" data-section="linking">Guardian Linking</button></li>
+          <li><button type="button" data-section="settings">Settings</button></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="portal-main">
+      <header class="portal-topbar">
+        <div class="portal-user-chip">
+          <button id="portal-sidebar-toggle" class="nav-toggle portal-sidebar-toggle" type="button" aria-expanded="false" aria-controls="portal-sidebar">Menu</button>
+          <div id="portal-avatar" class="avatar-circle" aria-hidden="true">P</div>
+          <div>
+            <strong id="portal-user-name">Loading...</strong>
+            <div id="portal-user-role" class="form-hint">Parent</div>
+          </div>
+        </div>
+
+        <div class="portal-topbar-actions">
+          <select id="role-switcher" class="form-select hidden" aria-label="Switch active role"></select>
+        </div>
+      </header>
+
+      <main class="portal-content stack-md">
+        <div id="parent-alert" class="alert hidden" role="alert"></div>
+
+        <!-- Linked Children -->
+        <section id="section-children" class="portal-section stack-md">
+          <div class="portal-section-head">
+            <h1 id="parent-welcome-heading">Parent Portal</h1>
+            <p>Follow your linked children’s classes, study resources, and learning updates.</p>
+          </div>
+
+          <div id="linked-children-list" class="portal-list">
+            <p class="form-hint">No linked children yet. Use Guardian Linking to connect to your child’s account.</p>
+          </div>
+        </section>
+
+        <!-- Progress & Activities -->
+        <section id="section-progress" class="portal-section hidden stack-md">
+          <div class="portal-section-head">
+            <h2>Learning Profile &amp; Progress</h2>
+            <p>Stage 1 educational learning indicators, teacher review status, and recommendations for your approved children.</p>
+          </div>
+          <div id="parent-progress-summary" class="portal-list">
+            <p class="form-hint">Link and approve a child account to inspect their Stage 1 Learning Profile.</p>
+          </div>
+        </section>
+
+        <!-- Guardian Linking -->
+        <section id="section-linking" class="portal-section hidden stack-md">
+          <div class="portal-section-head">
+            <h2>Guardian Linking</h2>
+            <p>Request or revoke verified access to a student account.</p>
+          </div>
+
+          <form id="guardian-link-form" class="inline-form" style="max-width:520px;">
+            <div class="form-field">
+              <label class="form-label" for="link-student-id">Student Email or Mobile</label>
+              <input id="link-student-id" class="form-input" name="studentIdentifier" type="text" required />
+            </div>
+            <button type="submit" class="btn btn--primary btn--sm">Request Link</button>
+          </form>
+
+          <div class="portal-block stack-sm">
+            <h3>Relationship Status</h3>
+            <div id="guardian-requests-list" class="portal-list">
+              <p class="form-hint">No pending link requests.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Settings -->
+        <section id="section-settings" class="portal-section hidden stack-md">
+          <div class="portal-section-head">
+            <h2>Profile &amp; Settings</h2>
+            <p>Update preferences and manage session security.</p>
+          </div>
+          <div id="settings-alert" class="alert hidden" role="alert"></div>
+          <div class="settings-embedded-grid">
+            <form id="profile-update-form" class="settings-col">
+              <h3>Account Preferences</h3>
+              <div class="form-field">
+                <label class="form-label" for="prof-name">Full Name</label>
+                <input id="prof-name" class="form-input" name="fullName" type="text" required />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="prof-lang">Preferred Language</label>
+                <select id="prof-lang" class="form-select" name="preferredLanguage">
+                  <option value="en">English</option>
+                  <option value="hi">Hindi</option>
+                  <option value="kn">Kannada</option>
+                  <option value="ta">Tamil</option>
+                </select>
+              </div>
+              <div class="settings-actions-row">
+                <button type="submit" class="btn btn--primary btn--sm">Save Preferences</button>
+              </div>
+            </form>
+
+            <div class="settings-col">
+              <h3>Session Security</h3>
+              <p class="form-hint">Sign out of every browser session connected to your guardian account.</p>
+              <div class="settings-actions-row">
+                <button type="button" id="btn-revoke-all" class="btn btn--secondary btn--sm">Sign Out of All Devices</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="/js/pages/parent.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" role="img" aria-label="Evolution of Atomic Models Detailed Visual">
+  <rect width="960" height="470" fill="#fffdf8" rx="14" />
+  <rect x="16" y="16" width="928" height="438" fill="#ffffff" stroke="#e6dbc9" stroke-width="2" rx="12" />
+  <rect x="16" y="16" width="928" height="58" fill="#f7e8d6" rx="12" />
+  <rect x="16" y="58" width="928" height="16" fill="#f7e8d6" />
+  <text x="480" y="45" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#2c1d12">Development of Atomic Models — Structure, Evidence &amp; Key Breakthroughs</text>
+  <text x="480" y="64" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#6b513e">Each model evolved to explain newly observed experimental evidence while retaining valid earlier facts</text>
+
+  <!-- PANEL 1: THOMSON -->
+  <rect x="34" y="92" width="278" height="342" rx="10" fill="#fff8f1" stroke="#ea580c" stroke-width="2" />
+  <rect x="34" y="92" width="278" height="36" rx="10" fill="#fed7aa" />
+  <text x="173" y="115" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#9a3412">1. J.J. Thomson (1898)</text>
+  <text x="173" y="144" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#2c1d12">"Plum-Pudding" Model</text>
+
+  <circle cx="173" cy="212" r="52" fill="#fdba74" stroke="#c2410c" stroke-width="2.5" />
+  <text x="173" y="183" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#7c2d12">+ Uniform Positive Sphere</text>
+  <circle cx="145" cy="204" r="9" fill="#1d4ed8" /><text x="145" y="208" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#fff">e-</text>
+  <circle cx="195" cy="202" r="9" fill="#1d4ed8" /><text x="195" y="206" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#fff">e-</text>
+  <circle cx="172" cy="226" r="9" fill="#1d4ed8" /><text x="172" y="230" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#fff">e-</text>
+  <circle cx="150" cy="242" r="9" fill="#1d4ed8" /><text x="150" y="246" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#fff">e-</text>
+  <circle cx="198" cy="240" r="9" fill="#1d4ed8" /><text x="198" y="244" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#fff">e-</text>
+
+  <rect x="48" y="280" width="250" height="138" rx="8" fill="#ffffff" stroke="#fed7aa" />
+  <text x="60" y="300" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#166534">+ What It Explained:</text>
+  <text x="60" y="317" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#3d342d">• Electrons discovered via cathode rays.</text>
+  <text x="60" y="333" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#3d342d">• Net charge = 0 ((+) sphere = (-) e-).</text>
+  <text x="60" y="357" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#991b1b">- Experimental Limitation:</text>
+  <text x="60" y="374" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#991b1b">• Spread-out positive sphere is too</text>
+  <text x="60" y="390" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#991b1b">  weak to rebound fast alpha particles.</text>
+
+  <!-- Arrow 1->2 -->
+  <line x1="315" y1="220" x2="338" y2="220" stroke="#995528" stroke-width="2.5" />
+  <polygon points="342,220 332,214 332,226" fill="#995528" />
+
+  <!-- PANEL 2: RUTHERFORD -->
+  <rect x="342" y="92" width="278" height="342" rx="10" fill="#fefdf0" stroke="#ca8a04" stroke-width="2" />
+  <rect x="342" y="92" width="278" height="36" rx="10" fill="#fef08a" />
+  <text x="481" y="115" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#854d0e">2. E. Rutherford (1911)</text>
+  <text x="481" y="144" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#2c1d12">Nuclear / Planetary Model</text>
+
+  <ellipse cx="481" cy="212" rx="74" ry="42" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3" transform="rotate(-24 481 212)" />
+  <ellipse cx="481" cy="212" rx="74" ry="42" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3" transform="rotate(24 481 212)" />
+  <circle cx="481" cy="212" r="15" fill="#fedb72" stroke="#b45309" stroke-width="2.5" />
+  <text x="481" y="216" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#78350f">+N</text>
+  <circle cx="422" cy="190" r="6.5" fill="#1d4ed8" />
+  <circle cx="536" cy="186" r="6.5" fill="#1d4ed8" />
+  <circle cx="524" cy="242" r="6.5" fill="#1d4ed8" />
+  <text x="481" y="268" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#854d0e">Nucleus ~10^-15 m vs Atom ~10^-10 m</text>
+
+  <rect x="356" y="280" width="250" height="138" rx="8" fill="#ffffff" stroke="#fde047" />
+  <text x="368" y="300" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#166534">+ What It Explained:</text>
+  <text x="368" y="317" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#3d342d">• Atom is mostly empty space (alpha rays).</text>
+  <text x="368" y="333" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#3d342d">• Positive charge &amp; mass in dense core.</text>
+  <text x="368" y="357" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#991b1b">- Theoretical Limitation:</text>
+  <text x="368" y="374" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#991b1b">• Accelerating orbiting electrons should</text>
+  <text x="368" y="390" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#991b1b">  radiate energy &amp; spiral into nucleus!</text>
+
+  <!-- Arrow 2->3 -->
+  <line x1="623" y1="220" x2="646" y2="220" stroke="#995528" stroke-width="2.5" />
+  <polygon points="650,220 640,214 640,226" fill="#995528" />
+
+  <!-- PANEL 3: BOHR -->
+  <rect x="650" y="92" width="278" height="342" rx="10" fill="#f2fbf4" stroke="#3f6212" stroke-width="2" />
+  <rect x="650" y="92" width="278" height="36" rx="10" fill="#d9f99d" />
+  <text x="789" y="115" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#365314">3. Niels Bohr (1913)</text>
+  <text x="789" y="144" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#2c1d12">Quantised Discrete Orbits</text>
+
+  <circle cx="772" cy="212" r="54" fill="none" stroke="#4d7c0f" stroke-width="1.8" stroke-dasharray="5,3" />
+  <circle cx="772" cy="212" r="37" fill="none" stroke="#65a30d" stroke-width="2" />
+  <circle cx="772" cy="212" r="21" fill="none" stroke="#b45309" stroke-width="2" />
+  <circle cx="772" cy="212" r="9.5" fill="#fedb72" stroke="#1f1914" stroke-width="1.8" />
+  <text x="772" y="216" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" fill="#1f1914">+</text>
+  <circle cx="793" cy="212" r="4.5" fill="#1d4ed8" />
+  <circle cx="751" cy="212" r="4.5" fill="#1d4ed8" />
+  <circle cx="772" cy="175" r="4.5" fill="#1d4ed8" />
+  <circle cx="772" cy="158" r="4.5" fill="#1d4ed8" />
+
+  <text x="842" y="182" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#365314">M (n=3: 18e-)</text>
+  <text x="842" y="206" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#4d7c0f">L (n=2: 8e-)</text>
+  <text x="842" y="230" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#b45309">K (n=1: 2e-)</text>
+
+  <rect x="664" y="280" width="250" height="138" rx="8" fill="#ffffff" stroke="#bef264" />
+  <text x="676" y="300" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#166534">+ What It Solved:</text>
+  <text x="676" y="317" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#3d342d">• Fixed stationary energy levels (K, L, M).</text>
+  <text x="676" y="333" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#3d342d">• No energy radiated while inside shell.</text>
+  <text x="676" y="357" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1e40af">Key Quantitative Rule:</text>
+  <text x="676" y="375" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1e40af">• Max shell capacity = 2n^2</text>
+  <text x="676" y="391" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1e40af">• Explains atomic stability &amp; spectra.</text>
+</svg>

@@ -1,0 +1,19 @@
+{
+  "name": "SAARTH | System for Accessible, Adaptive, Responsive and Transformative Holistic Learning",
+  "short_name": "SAARTH",
+  "description": "Multilingual, CNV-personalized educational platform supporting offline study, school hubs, and cloud synchronization.",
+  "start_url": "/student.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffe1a8",
+  "theme_color": "#ffe1a8",
+  "icons": [
+    {
+      "src": "/assets/images/saarth-icon.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}

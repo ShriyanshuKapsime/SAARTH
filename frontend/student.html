@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffe1a8" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/assets/images/saarth-icon.jpg" type="image/jpeg" />
+  <title>Student Portal | SAARTH</title>
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/portals.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+  <div class="portal-layout">
+    <aside id="portal-sidebar" class="portal-sidebar">
+      <a href="/" class="wordmark">
+        <span class="wordmark-mark" aria-hidden="true"></span>
+        <span>SAARTH</span>
+      </a>
+
+      <nav aria-label="Student Portal Navigation">
+        <ul class="portal-nav">
+          <li><button type="button" data-section="overview" aria-current="page">Continue Learning</button></li>
+          <li><button type="button" data-section="labs">Digital Lab</button></li>
+          <li><button type="button" data-section="skills">Skill Lab</button></li>
+          <li><button type="button" data-section="tutor">AI Tutor</button></li>
+          <li><button type="button" data-section="classes">Classes &amp; Resources</button></li>
+          <li><button type="button" data-section="my-learning">Personal Library</button></li>
+          <li><button type="button" data-section="progress">Stage 1 Assessment</button></li>
+          <li><button type="button" data-section="settings">Settings</button></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="portal-main">
+      <header class="portal-topbar">
+        <div class="portal-user-chip">
+          <button id="portal-sidebar-toggle" class="portal-sidebar-toggle" type="button" aria-expanded="false" aria-controls="portal-sidebar">Menu</button>
+          <div id="portal-avatar" class="avatar-circle" aria-hidden="true">S</div>
+          <div>
+            <strong id="portal-user-name">Loading...</strong>
+            <div id="portal-user-role" class="form-hint">Student</div>
+          </div>
+        </div>
+
+        <div class="portal-topbar-actions">
+          <select id="role-switcher" class="form-select hidden" aria-label="Switch active role"></select>
+        </div>
+      </header>
+
+      <main class="portal-content stack-md">
+        <div id="student-action-alert" class="alert hidden" role="alert"></div>
+
+        <!-- Continue Learning -->
+        <section id="section-overview" class="portal-section stack-md">
+          <div class="portal-section-head">
+            <h1 id="student-welcome-heading">Welcome to SAARTH</h1>
+            <p id="student-pathway-text">Loading your learning space...</p>
+          </div>
+
+          <div id="student-assessment-banner" class="portal-block stack-sm hidden"></div>
+
+          <div class="portal-block stack-sm">
+            <h3>Assigned Chapters</h3>
+            <div id="student-assigned-chapters" class="portal-list">
+              <p class="form-hint">Loading chapters from your classes...</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Digital Laboratory -->
+        <section id="section-labs" class="portal-section hidden stack-md">
+          <div id="student-digital-lab-root" class="stack-md">
+            <p class="form-hint">Loading SAARTH Digital Laboratory...</p>
+          </div>
+        </section>
+
+        <!-- Skill Lab (Coding Studio & Finance Studio) -->
+        <section id="section-skills" class="portal-section hidden stack-md">
+          <div id="student-skill-lab-root" class="stack-md">
+            <p class="form-hint">Loading SAARTH Skill Lab...</p>
+          </div>
+        </section>
+
+        <!-- AI Tutor -->
+        <section id="section-tutor" class="portal-section hidden stack-md">
+          <div id="student-ai-tutor-root" class="stack-md">
+            <p class="form-hint">Loading your personal AI Tutor...</p>
+          </div>
+        </section>
+
+        <!-- Classes & Resources -->
+        <section id="section-classes" class="portal-section hidden stack-md">
+          <div class="portal-section-head section-head-split">
+            <div>
+              <h2>Classes &amp; Resources</h2>
+              <p id="student-classes-subtitle">Your classroom, teachers, classmates, and shared study materials.</p>
+            </div>
+            <button type="button" id="btn-toggle-join-class" class="btn btn--secondary btn--sm hidden">+ Join Another Class</button>
+          </div>
+
+          <div id="student-join-forms-wrap" class="portal-grid">
+            <form id="student-enrol-class-form" class="card stack-sm">
+              <h3>Enrol in a Class</h3>
+              <div class="form-field">
+                <label class="form-label" for="stu-class-code">Class Code</label>
+                <input id="stu-class-code" class="form-input" name="classCode" type="text" placeholder="CLS-XXXXXXXX" required />
+              </div>
+              <button type="submit" class="btn btn--primary btn--sm">Enrol in Class</button>
+            </form>
+
+            <form id="student-join-inst-form" class="card stack-sm">
+              <h3>Connect an Institution (Optional)</h3>
+              <div class="form-field">
+                <label class="form-label" for="stu-join-inst-code">Institution ID</label>
+                <input id="stu-join-inst-code" class="form-input" name="institutionCode" type="text" placeholder="INST-XXXXXXXX" required />
+              </div>
+              <button type="submit" class="btn btn--secondary btn--sm">Join Institution</button>
+            </form>
+          </div>
+
+          <div class="portal-block stack-sm">
+            <h3>My Class</h3>
+            <div id="student-classes-list" class="portal-list">
+              <p class="form-hint">No enrolled classes yet.</p>
+            </div>
+          </div>
+
+          <div id="student-teachers-block" class="portal-block stack-sm hidden">
+            <h3>Class Teachers</h3>
+            <div id="student-teachers-list" class="roster-grid"></div>
+          </div>
+
+          <div id="student-classmates-block" class="portal-block stack-sm hidden">
+            <h3>Classmates</h3>
+            <div id="student-classmates-list" class="roster-grid"></div>
+          </div>
+
+          <div class="portal-block stack-sm">
+            <h3>Class Materials</h3>
+            <div id="student-class-resources" class="portal-list">
+              <p class="form-hint">Enrol in a class to view published materials.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Personal Library (View & Manage All Saved Notes, Voice Notes, PDFs & Images) -->
+        <section id="section-my-learning" class="portal-section hidden stack-md">
+          <div class="portal-section-head">
+            <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:0.75rem; flex-wrap:wrap;">
+              <div>
+                <h2>Personal Library &amp; Saved Notes</h2>
+                <p>All notes, voice transcripts, PDFs, and study images you captured across SAARTH.</p>
+              </div>
+              <button type="button" id="btn-library-new-note" class="btn btn--primary btn--sm">+ Quick Note</button>
+            </div>
+          </div>
+          <div id="ind-lib-alert" class="alert hidden" role="alert"></div>
+
+          <div class="portal-block stack-sm">
+            <div id="independent-library-list" class="portal-list">
+              <p class="form-hint">Your personal library is empty.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Activities & Progress / Learning Discovery -->
+        <section id="section-progress" class="portal-section hidden stack-md">
+          <div class="portal-section-head">
+            <h2>Stage 1 Learning Profile</h2>
+            <p>12 calibrated learning activities shaping your study preferences.</p>
+          </div>
+          <div id="universal-assessment-root" class="stack-md">
+            <p class="form-hint">Loading activities...</p>
+          </div>
+        </section>
+
+        <!-- Settings & Guardian Access -->
+        <section id="section-settings" class="portal-section hidden stack-md">
+          <div class="portal-section-head">
+            <h2>Profile &amp; Settings</h2>
+            <p>Update preferences, profile photo, and parent/guardian access.</p>
+          </div>
+          <div id="settings-alert" class="alert hidden" role="alert"></div>
+
+          <div class="settings-embedded-grid">
+            <form id="profile-update-form" class="settings-col">
+              <h3>Account Preferences</h3>
+              <div class="form-field">
+                <label class="form-label" for="prof-name">Full Name</label>
+                <input id="prof-name" class="form-input" name="fullName" type="text" required />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="prof-lang">Preferred Language</label>
+                <select id="prof-lang" class="form-select" name="preferredLanguage">
+                  <option value="en">English</option>
+                  <option value="hi">Hindi</option>
+                  <option value="kn">Kannada</option>
+                  <option value="ta">Tamil</option>
+                  <option value="te">Telugu</option>
+                  <option value="mr">Marathi</option>
+                </select>
+              </div>
+              <div class="settings-actions-row">
+                <button type="submit" class="btn btn--primary btn--sm">Save Preferences</button>
+              </div>
+            </form>
+
+            <div class="settings-col">
+              <h3>Profile Photograph &amp; Security</h3>
+              <div class="settings-avatar-row">
+                <div id="settings-avatar-preview" class="avatar-circle avatar-circle--lg" aria-hidden="true">S</div>
+                <form id="avatar-upload-form" class="stack-sm" style="flex:1 1 auto;">
+                  <div class="settings-file-picker">
+                    <label for="settings-avatar-file" class="btn btn--secondary btn--sm">Choose Photo</label>
+                    <input id="settings-avatar-file" class="settings-file-input" type="file" name="avatar" accept="image/jpeg,image/png,image/webp" />
+                    <span id="settings-avatar-filename" class="form-hint">No file selected</span>
+                  </div>
+                  <div class="settings-actions-row">
+                    <button type="submit" class="btn btn--primary btn--sm">Upload Photo</button>
+                    <button type="button" id="btn-remove-avatar" class="btn btn--ghost btn--sm">Remove Photo</button>
+                  </div>
+                </form>
+              </div>
+              <div class="settings-security-foot">
+                <span class="form-hint">Active across linked browsers</span>
+                <button type="button" id="btn-revoke-all" class="btn btn--secondary btn--sm">Sign Out of All Devices</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="portal-block stack-sm">
+            <h3>Parent &amp; Guardian Links</h3>
+            <div id="student-guardian-list" class="portal-list">
+              <p class="form-hint">No parent or guardian link requests.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script defer src="/vendor/ace/ace.js"></script>
+  <script defer src="/vendor/ace/ext-language_tools.js"></script>
+  <script defer src="/vendor/ace/ext-searchbox.js"></script>
+  <script type="module" src="/js/pages/student.js"></script>
+</body>
+</html>
